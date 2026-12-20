@@ -21,14 +21,14 @@ export function FAQSection() {
   };
 
   return (
-    <section className="py-28 sm:py-36">
+    <section className="py-24 sm:py-32">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-16 px-5 sm:px-8 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-32">
             <SplitReveal
-              className="font-display text-5xl font-semibold leading-[0.95] text-fg sm:text-6xl"
+              className="font-display text-4xl font-semibold leading-[1] text-fg sm:text-5xl"
               lines={[
                 "Questions,",
                 <>

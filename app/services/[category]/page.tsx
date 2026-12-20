@@ -5,8 +5,8 @@ import { ArrowUpRight } from "lucide-react";
 import {
   serviceCategories,
   getCategoryBySlug,
-  formatStartingPrice,
-  lowestStartingPriceBDT
+  servicePackage,
+
 } from "@/data/services";
 import { PageHero } from "@/components/page/page-hero";
 import { Reveal } from "@/components/motion/reveal";
@@ -34,7 +34,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
   if (!category) notFound();
 
   const catIndex = serviceCategories.findIndex((c) => c.slug === category.slug);
-  const minPrice = lowestStartingPriceBDT(category.services);
+  const firstPkg = category.services.map((s) => servicePackage(s.slug)).sort((a, b) => ["launch", "grow", "scale"].indexOf(a.id) - ["launch", "grow", "scale"].indexOf(b.id))[0];
   const words = category.title.split(" ");
   const accent = words.pop();
 
@@ -43,7 +43,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
       <PageHero
         crumbs={[{ label: "Home", href: "/" }, { label: "Services", href: "/services" }, { label: category.title }]}
         label={`Discipline 0${catIndex + 1}`}
-        meta={`${category.services.length} services${minPrice ? ` · from ৳${minPrice.toLocaleString()}` : ""}`}
+        meta={`${category.services.length} services · from the ${firstPkg.name} package`}
         title={words.length ? [words.join(" ")] : []}
         accent={accent}
         intro={category.shortDesc}
@@ -71,10 +71,10 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
                   <div className="mt-10 flex flex-wrap items-end gap-10">
                     <div>
                       <div className="font-display text-4xl font-semibold tracking-[-0.04em] text-fg">
-                        {formatStartingPrice(s.startingPriceBDT)}
+                        {servicePackage(s.slug).name}
                       </div>
                       <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-2">
-                        {s.startingPriceUSD > 0 ? `Starting · $${s.startingPriceUSD}` : "Priced per project"}
+                        Package · {servicePackage(s.slug).priceBDT}
                       </div>
                     </div>
                     <div>

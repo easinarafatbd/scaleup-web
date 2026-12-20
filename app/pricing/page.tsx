@@ -1,123 +1,103 @@
 "use client";
 
 import * as React from "react";
-import { AnimatePresence, motion } from "motion/react";
-import { pricingTable, pricingNotes } from "@/data/pricing";
+import { Check, Minus } from "lucide-react";
+import { comparisonRows, packages, pricingNotes } from "@/data/pricing";
 import { PageHero } from "@/components/page/page-hero";
 import { SectionHead } from "@/components/page/section-head";
 import { Accordion } from "@/components/ui/accordion";
-import { BundleGrid, CurrencyToggle, type Currency } from "@/components/sections/pricing-preview";
+import { PackageGrid, CurrencyToggle, type Currency } from "@/components/sections/packages";
 import { CTABannerSection } from "@/components/sections/cta-banner";
 import { cn } from "@/lib/utils";
-
-const categories = Array.from(new Set(pricingTable.map((r) => r.category)));
 
 const pricingFaq = [
   { question: "How do payments work?", answer: pricingNotes.paymentTerms },
   { question: "What isn't included in the price?", answer: pricingNotes.thirdPartyNotice },
+  { question: "What does the AI assistant cost after the included months?", answer: pricingNotes.aiNotice },
   { question: "What do you guarantee?", answer: pricingNotes.guaranteeNotice },
   {
-    question: "Can I get a custom quote?",
+    question: "Can I start with Launch and upgrade later?",
     answer:
-      "Yes. Tell us what you need and we'll send a written, fixed-price proposal within 24 hours — no obligation."
+      "Yes. Many shops start with Launch and move to Grow when orders pick up. You only pay the difference for the new work — nothing you already have is rebuilt."
+  },
+  {
+    question: "My needs don't fit any package. What then?",
+    answer:
+      "Tell us what you need on WhatsApp or the contact form. Bigger or unusual projects go under Scale with a fixed quote after a free planning call."
   }
 ];
 
+function Cell({ value }: { value: boolean | string }) {
+  if (value === true) return <Check className="mx-auto h-4 w-4 text-accent" aria-label="Included" />;
+  if (value === false) return <Minus className="mx-auto h-4 w-4 text-muted-2" aria-label="Not included" />;
+  return <span className="text-sm text-fg">{value}</span>;
+}
+
 export default function PricingPage() {
   const [currency, setCurrency] = React.useState<Currency>("BDT");
-  const [tab, setTab] = React.useState(categories[0]);
-  const rows = pricingTable.filter((r) => r.category === tab);
 
   return (
     <>
       <PageHero
         label="Pricing"
         meta="Fixed price · No hidden fees"
-        title={["Clear prices.", "Zero"]}
+        title={["Three packages.", "No"]}
         accent="surprises."
-        intro="Pick an all-in bundle, or a single service from the rate card. Every number below is a real starting price."
+        intro="Every service we offer sits inside one of these three. Fixed price, agreed in writing before we start."
       >
         <CurrencyToggle currency={currency} onChange={setCurrency} />
       </PageHero>
 
-      {/* Bundles */}
-      <section className="border-t border-line bg-ink-alt py-24 sm:py-32">
+      <section className="border-t border-line bg-ink-alt py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <SectionHead index="01" label="Bundles" title="All-in" accent="bundles." />
-          <div className="mt-16">
-            <BundleGrid currency={currency} />
-          </div>
+          <PackageGrid currency={currency} detailed />
         </div>
       </section>
 
-      {/* Rate card */}
-      <section className="border-t border-line py-24 sm:py-32">
+      {/* Comparison */}
+      <section className="border-t border-line py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <SectionHead
-            index="02"
-            label="Rate card"
-            title="Or pick"
-            accent="à la carte."
-            intro="Need just one landing page or a single integration? Here are our starting rates."
-          />
+          <SectionHead title="Side by side." intro="The same three packages, compared line by line." />
 
-          {/* Category tabs */}
-          <div className="mt-14 flex gap-2 overflow-x-auto pb-2 [scrollbar-width:none]">
-            {categories.map((c) => (
-              <button
-                key={c}
-                onClick={() => setTab(c)}
-                className={cn(
-                  "relative shrink-0 rounded-full px-5 py-2.5 text-sm transition-colors",
-                  tab === c ? "text-ink" : "text-muted hover:text-fg"
-                )}
-              >
-                {tab === c && (
-                  <motion.span
-                    layoutId="rate-tab"
-                    className="absolute inset-0 rounded-full bg-fg"
-                    transition={{ type: "spring", stiffness: 400, damping: 34 }}
-                  />
-                )}
-                <span className="relative">{c}</span>
-              </button>
-            ))}
-          </div>
-
-          <div className="mt-8 border-t border-line">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={tab}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              >
-                {rows.map((row) => (
-                  <div
-                    key={row.service}
-                    className="group grid grid-cols-1 gap-2 border-b border-line py-6 sm:grid-cols-12 sm:items-baseline sm:gap-6"
-                  >
-                    <div className="font-display text-2xl font-semibold text-fg sm:col-span-5">{row.service}</div>
-                    <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-2 sm:col-span-3">
-                      {row.package}
-                    </div>
-                    <div className="font-display text-xl font-semibold text-accent sm:col-span-4 sm:text-right">
-                      {currency === "BDT" ? row.priceBDT : row.priceUSD}
-                    </div>
-                  </div>
+          <div className="mt-12 overflow-x-auto rounded-[1.5rem] border border-line">
+            <table className="w-full min-w-[640px] border-collapse text-left">
+              <thead>
+                <tr className="border-b border-line bg-surface/60">
+                  <th className="px-6 py-5 text-sm font-medium text-muted">What you get</th>
+                  {packages.map((p) => (
+                    <th key={p.id} className="px-6 py-5 text-center">
+                      <div className={cn("font-display text-lg font-semibold", p.popular ? "text-accent" : "text-fg")}>
+                        {p.name}
+                      </div>
+                      <div className="mt-0.5 text-xs font-normal text-muted">
+                        {currency === "BDT" ? p.priceBDT : p.priceUSD}
+                      </div>
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {comparisonRows.map((row) => (
+                  <tr key={row.label} className="border-b border-line last:border-0">
+                    <td className="px-6 py-4 text-sm text-muted">{row.label}</td>
+                    {row.values.map((v, i) => (
+                      <td key={i} className={cn("px-6 py-4 text-center", packages[i].popular && "bg-accent/[0.04]")}>
+                        <Cell value={v} />
+                      </td>
+                    ))}
+                  </tr>
                 ))}
-              </motion.div>
-            </AnimatePresence>
+              </tbody>
+            </table>
           </div>
         </div>
       </section>
 
       {/* Fine print */}
-      <section className="border-t border-line bg-ink-alt py-24 sm:py-32">
+      <section className="border-t border-line bg-ink-alt py-20 sm:py-28">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-14 px-5 sm:px-8 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <SectionHead index="03" label="The fine print" title="No small" accent="print." stacked />
+            <SectionHead title="The fine" accent="print." stacked />
           </div>
           <div className="lg:col-span-8">
             <Accordion items={pricingFaq} />
@@ -125,7 +105,7 @@ export default function PricingPage() {
         </div>
       </section>
 
-      <CTABannerSection index="04" eyebrow="Need a tailored scope?" line1="Get a quote" line2="in" accent="24 hours." />
+      <CTABannerSection line1="Not sure which" line2="one fits?" accent="Ask us." />
     </>
   );
 }

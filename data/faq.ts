@@ -7,59 +7,59 @@ export interface FAQItem {
 
 export const homeFAQList: FAQItem[] = [
   {
-    id: "how-to-start",
-    question: "How do we get started on a project together?",
+    id: "which-package",
+    question: "Which package is right for me?",
     answer:
-      "Simply fill out our 2-minute Free Audit or Contact form, or message us directly on WhatsApp. We will review your current business setup, schedule a brief discovery call if needed, and give you a fixed-price proposal with clear deliverables and delivery dates.",
+      "If you sell from a Facebook page and want a proper home online, start with Launch (৳15,000). If you already get orders every day and spend hours typing addresses and booking couriers, Grow (৳45,000) pays for itself fastest. If you need software built around your business — CRM, booking, WhatsApp automation — talk to us about Scale. Not sure? Ask the AI assistant on this page or message us on WhatsApp.",
+    category: "general"
+  },
+  {
+    id: "how-to-start",
+    question: "How do we start?",
+    answer:
+      "Send a WhatsApp message or fill the free audit form. We look at your page and ads, then have a 20-minute call. Within 24 hours you get a written plan with a fixed price and delivery date. Work starts after the 50% advance.",
     category: "general"
   },
   {
     id: "payment-terms",
-    question: "What are your payment terms?",
+    question: "How do payments work?",
     answer:
-      "We operate on complete transparency: 50% advance to initiate the development sprint, and the remaining 50% only upon final delivery, testing, and your sign-off. Monthly retainers (SEO, GEO & chatbot hosting) are billed in advance on the 1st of each month.",
+      "50% to start, 50% after you have tested everything and are happy. You see progress every week, so there are no surprises at the end.",
     category: "pricing"
   },
   {
-    id: "timeline",
-    question: "How long does it take to deliver a project?",
+    id: "extra-costs",
+    question: "Are there any costs besides the package price?",
     answer:
-      "A high-converting landing page takes 3–5 days. A complete business website or e-commerce store with bKash and courier integration takes 10–18 days. Custom software or ERP systems typically take 3–6 weeks depending on requirements.",
-    category: "general"
+      "Only the services that stay in your name: domain, hosting, ad budget and API usage. You pay those companies directly and we tell you the exact amount before we start. The AI assistant is free for the first 3 months in Grow, then ৳2,500/month.",
+    category: "pricing"
   },
   {
-    id: "domain-hosting",
-    question: "Do you provide domain registration and hosting?",
+    id: "ai-bangla",
+    question: "Can the AI assistant really reply in Bangla?",
     answer:
-      "We help you configure and connect your domain (e.g. .com or .com.bd). We deploy frontend websites on enterprise global edge clouds (Vercel) with free SSL and lightning speed. Database and server hosting costs are paid directly to cloud providers so you retain 100% account control.",
+      "Yes. It understands Bangla, Banglish (\"bhai price koto?\") and English, and answers from your own product list, prices and delivery rules. When a question needs a human, it hands the chat to you. Try the assistant on this website — it works the same way.",
     category: "technical"
-  },
-  {
-    id: "support-after-delivery",
-    question: "What kind of support do you provide after delivery?",
-    answer:
-      "Every project comes with 1 to 3 months of free warranty support covering any bug fixes, technical maintenance, and small tweaks. We also record video tutorials showing you and your team how to manage orders and content.",
-    category: "support"
   },
   {
     id: "code-ownership",
-    question: "Do I own 100% of my code and digital assets?",
+    question: "Do I own the website and code?",
     answer:
-      "Yes, absolutely. Once the project is completed and final payment is cleared, full ownership of the GitHub repository, hosting credentials, domain access, and design assets are transferred to you.",
+      "Yes. After the final payment you get the code, the admin logins, the domain and the hosting account — all in your name. You are never locked in with us.",
     category: "general"
+  },
+  {
+    id: "support-after-delivery",
+    question: "What happens after delivery?",
+    answer:
+      "You get free support for 1, 3 or 6 months depending on the package: bug fixes, small changes and help for your team. We also record short video guides so you can manage products and orders yourself.",
+    category: "support"
   },
   {
     id: "outside-dhaka",
-    question: "Do you work with businesses outside Dhaka or outside Bangladesh?",
+    question: "Do you work with businesses outside Dhaka or abroad?",
     answer:
-      "Yes! We work with clients across all divisions in Bangladesh (Dhaka, Chittagong, Sylhet, Rajshahi, Khulna, etc.) as well as international clients in the USA, UK, Middle East, and Australia. All meetings and sprint reviews happen smoothly over Google Meet and WhatsApp.",
+      "Yes. Everything happens over WhatsApp and Google Meet, so we work with businesses anywhere in Bangladesh and abroad. Prices for international clients are shown in USD.",
     category: "general"
-  },
-  {
-    id: "chatbot-bangla",
-    question: "How does your AI chatbot handle Bangla and Banglish?",
-    answer:
-      "Our AI chatbots are custom-prompted with real conversational transcripts. They effortlessly understand formal Bangla (বাংলা), conversational Banglish (e.g., 'bhai product price koto, delivery kobe pabo?'), and English, answering accurately with instant pricing and taking customer orders.",
-    category: "technical"
   }
 ];

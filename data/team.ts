@@ -18,14 +18,14 @@ export const founderData = {
   role: "Founder & Lead Solutions Architect",
   title: "Building high-performance digital engines for growing businesses",
   story: [
-    "I started coding in 2023 out of a deep obsession with building systems that create real commercial leverage for business owners. As a Computer Science student and practitioner, I witnessed countless Bangladeshi SME entrepreneurs burning lakhs of Taka on Facebook ad boosts with broken websites, zero tracking, and slow Messenger replies.",
-    "Over the past 2 years, I have trained 75+ students in digital marketing and web tech, and engineered conversion systems for dozens of businesses across Dhaka, Chittagong, and overseas.",
-    "At ScaleUp Web, we do not believe in bloated retainers or empty buzzwords. We build fast, high-converting websites, automated AI response systems, and bulletproof server-side tracking that directly turn visitors into booked calls and paid orders."
+    "I started building for the web in 2023. Working with Bangladeshi business owners, I kept seeing the same thing: good products, real ad budgets — and orders lost in a Messenger inbox nobody could keep up with.",
+    "So ScaleUp Web builds the boring, important parts: a site that loads fast on 4G, checkout with bKash, courier booking in one click, tracking that tells you which ad made money, and an AI assistant that answers at 2 AM.",
+    "I also build and run my own product, FB Lead Finder — a live SaaS tool. That is why I care about results you can measure, not slides."
   ],
   stats: [
-    { label: "Coding & Building", value: "Since 2023" },
-    { label: "Students Trained", value: "75+" },
-    { label: "Production Deployments", value: "65+" }
+    { label: "Building since", value: "2023" },
+    { label: "Live products", value: "6" },
+    { label: "Based in", value: "Dhaka" }
   ],
   linkedin: "https://www.linkedin.com/in/easin-arafat-web-developer",
   photo: "/team/easin-arafat.webp",

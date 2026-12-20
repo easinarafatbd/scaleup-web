@@ -31,7 +31,7 @@ export const industriesData: IndustryItem[] = [
       "Zero manual courier address entry",
       "Accurate pixel data for retargeting shoppers"
     ],
-    suggestedPackage: "Grow Bundle (৳45,000)",
+    suggestedPackage: "Grow — ৳45,000",
     icon: "Shirt"
   },
   {
@@ -54,7 +54,7 @@ export const industriesData: IndustryItem[] = [
       "Automated follow-ups on abandoned orders",
       "Detailed customer lifetime value tracking"
     ],
-    suggestedPackage: "Launch or Grow Bundle",
+    suggestedPackage: "Launch or Grow",
     icon: "Sparkles"
   },
   {
@@ -77,7 +77,7 @@ export const industriesData: IndustryItem[] = [
       "60% drop in patient appointment no-shows",
       "Professional medical brand authority online"
     ],
-    suggestedPackage: "Custom Booking System (৳50,000+)",
+    suggestedPackage: "Scale — booking system",
     icon: "Stethoscope"
   },
   {
@@ -100,7 +100,7 @@ export const industriesData: IndustryItem[] = [
       "Filter out unqualified inquiries automatically",
       "Full visibility into counselor closing rates"
     ],
-    suggestedPackage: "CRM / Lead Automation (৳35,000)",
+    suggestedPackage: "Scale — CRM & lead automation",
     icon: "GraduationCap"
   },
   {
@@ -123,7 +123,7 @@ export const industriesData: IndustryItem[] = [
       "Instant notification to senior sales executives",
       "Unmatched premium visual brand presence"
     ],
-    suggestedPackage: "Growth Corporate Website (৳40,000+)",
+    suggestedPackage: "Launch or Scale",
     icon: "Home"
   },
   {
@@ -146,7 +146,7 @@ export const industriesData: IndustryItem[] = [
       "Build a loyal customer database you actually own",
       "Instant kitchen order dispatch"
     ],
-    suggestedPackage: "Grow Bundle or Custom Food Portal",
+    suggestedPackage: "Grow",
     icon: "Utensils"
   },
   {
@@ -169,7 +169,7 @@ export const industriesData: IndustryItem[] = [
       "Automatic parcel generation with 1-click",
       "24/7 AI answering customer queries"
     ],
-    suggestedPackage: "Grow Bundle (৳45,000)",
+    suggestedPackage: "Grow — ৳45,000",
     caseStudySlug: "amar-organic-shop",
     icon: "ShoppingBag"
   }

@@ -1,112 +1,221 @@
-export interface PricingBundle {
-  id: string;
+/**
+ * The three packages. This is the whole price list: every service on the
+ * site is part of one of these, so a visitor only ever compares three things.
+ */
+
+export type PackageId = "launch" | "grow" | "scale";
+
+export interface PackageGroup {
+  title: string;
+  items: string[];
+}
+
+export interface Package {
+  id: PackageId;
   name: string;
-  tagline: string;
+  /** Who should pick this, in one line. */
+  forWho: string;
+  /** The outcome, in one line. */
+  outcome: string;
   priceBDT: string;
   priceUSD: string;
+  priceNote: string;
   timeline: string;
-  popular?: boolean;
   support: string;
-  features: string[];
+  popular?: boolean;
+  /** Short list for cards. */
+  highlights: string[];
+  /** Full, grouped list for the pricing page. */
+  groups: PackageGroup[];
   ctaText: string;
   ctaLink: string;
 }
 
-export interface PricingRow {
-  service: string;
-  package: string;
-  priceBDT: string;
-  priceUSD: string;
-  category: string;
-}
-
-export const pricingBundles: PricingBundle[] = [
+export const packages: Package[] = [
   {
     id: "launch",
-    name: "Launch Bundle",
-    tagline: "Essential foundation for new businesses launching online.",
+    name: "Launch",
+    forWho: "New brands and small shops that sell from a Facebook page today.",
+    outcome: "A fast, trusted home online that turns ad clicks into WhatsApp orders.",
     priceBDT: "৳15,000",
     priceUSD: "$199",
-    timeline: "3–5 days",
-    support: "2 months free support",
-    popular: false,
-    ctaText: "Get Launch Bundle",
-    ctaLink: "/contact?bundle=launch",
-    features: [
-      "High-converting landing page (Next.js)",
-      "Meta Pixel + CAPI server setup",
-      "Floating WhatsApp direct chat button",
-      "Mobile-optimized design (Lighthouse 95+)",
-      "Lead capture form with email notification",
-      "Domain & SSL connection setup"
-    ]
+    priceNote: "one-time",
+    timeline: "5–7 days",
+    support: "1 month free support",
+    highlights: [
+      "Sales landing page or 5-page business site",
+      "Order button straight to WhatsApp / Messenger",
+      "Meta Pixel + Conversions API set up",
+      "Domain, SSL and Google setup",
+      "Mobile-first, loads in under 2 seconds"
+    ],
+    groups: [
+      {
+        title: "Website",
+        items: [
+          "Sales landing page or a site of up to 5 pages",
+          "Custom design for your brand (no template look)",
+          "Bangla, English or both",
+          "Mobile-first, fast on 4G",
+          "Lead / order form with email alert"
+        ]
+      },
+      {
+        title: "Selling",
+        items: ["WhatsApp and Messenger order buttons", "Product or service showcase with prices"]
+      },
+      {
+        title: "Tracking & search",
+        items: [
+          "Meta Pixel + Conversions API (server-side)",
+          "Google Analytics 4",
+          "Basic SEO: titles, sitemap, Google Search Console"
+        ]
+      },
+      {
+        title: "Handover",
+        items: ["Domain + SSL connection", "Video guide to edit your content", "1 month free bug fixes and small changes"]
+      }
+    ],
+    ctaText: "Start with Launch",
+    ctaLink: "/contact?package=launch"
   },
   {
     id: "grow",
-    name: "Grow Bundle",
-    tagline: "The complete automated sales engine for Bangladeshi brands.",
+    name: "Grow",
+    forWho: "Shops already getting orders on Facebook that are drowning in manual work.",
+    outcome: "A full online store where orders, payment and courier run on their own.",
     priceBDT: "৳45,000",
     priceUSD: "$650",
-    timeline: "14 days",
-    popular: true,
+    priceNote: "one-time · AI assistant ৳2,500/mo after 3 months",
+    timeline: "14–21 days",
     support: "3 months free support",
-    ctaText: "Start with Grow Bundle",
-    ctaLink: "/contact?bundle=grow",
-    features: [
-      "Full E-Commerce / Business website",
-      "Automated bKash & Nagad payment checkout",
-      "Steadfast / Pathao courier automated API",
-      "AI Messenger chatbot for automated replies",
-      "WhatsApp order confirmation alerts",
-      "Full Meta Pixel + CAPI + GA4 tracking",
-      "Admin order & inventory dashboard",
-      "3 months free priority support & training"
-    ]
+    popular: true,
+    highlights: [
+      "Everything in Launch",
+      "Full e-commerce store with admin dashboard",
+      "bKash / Nagad payment",
+      "Steadfast / Pathao courier booking in one click",
+      "AI assistant on Messenger & website (Bangla)",
+      "Fake-order check before you ship"
+    ],
+    groups: [
+      {
+        title: "Store",
+        items: [
+          "Everything in Launch",
+          "Full e-commerce store: categories, search, cart, checkout",
+          "Admin dashboard for orders, stock and customers",
+          "Coupons, delivery charges by area, order tracking page"
+        ]
+      },
+      {
+        title: "Payments & delivery",
+        items: [
+          "bKash and Nagad payment",
+          "Steadfast / Pathao courier API — parcel booked in one click",
+          "Customer order-history check to flag risky COD orders",
+          "WhatsApp / SMS order confirmation"
+        ]
+      },
+      {
+        title: "AI & tracking",
+        items: [
+          "AI assistant on Messenger and your website, trained on your products (Bangla, Banglish, English)",
+          "Meta Pixel + Conversions API + GA4 with purchase tracking",
+          "SEO for product and category pages"
+        ]
+      },
+      {
+        title: "Handover",
+        items: ["Team training session + video guides", "3 months free priority support", "AI assistant included for 3 months"]
+      }
+    ],
+    ctaText: "Start with Grow",
+    ctaLink: "/contact?package=grow"
   },
   {
     id: "scale",
-    name: "Scale Enterprise",
-    tagline: "Custom architecture, workflow automation, SEO and GEO.",
-    priceBDT: "৳95,000+",
-    priceUSD: "$1,400+",
-    timeline: "3–4 weeks",
-    popular: false,
-    support: "6 months premium support",
-    ctaText: "Book Architecture Call",
-    ctaLink: "/contact?bundle=scale",
-    features: [
-      "Custom business software / CRM / ERP system",
-      "Self-hosted n8n automation pipeline",
-      "Multi-channel AI agent & team WhatsApp inbox",
-      "SEO + GEO setup for Google and AI search",
-      "Dedicated server architecture & daily backups",
-      "Custom API integrations & database design",
-      "Weekly growth strategy consultation",
-      "6 months direct engineer support"
-    ]
+    name: "Scale",
+    forWho: "Growing companies that need custom software, automation and search growth.",
+    outcome: "Your own system — built around how your business actually works.",
+    priceBDT: "from ৳95,000",
+    priceUSD: "from $1,400",
+    priceNote: "fixed quote after a free planning call",
+    timeline: "4–6 weeks",
+    support: "6 months free support",
+    highlights: [
+      "Everything in Grow",
+      "Custom software: CRM, booking, inventory or SaaS",
+      "WhatsApp Business API automation",
+      "n8n workflows between your tools",
+      "SEO + GEO (Google and AI search)",
+      "Monthly growth review with the founder"
+    ],
+    groups: [
+      {
+        title: "Custom build",
+        items: [
+          "Everything in Grow",
+          "Custom web app: CRM, booking, inventory, ERP or SaaS",
+          "Your database, your server, your code — 100% owned"
+        ]
+      },
+      {
+        title: "Automation",
+        items: [
+          "WhatsApp Business API: auto replies, order updates, team inbox",
+          "n8n workflows connecting forms, sheets, CRM and courier",
+          "Custom AI agent for sales or support"
+        ]
+      },
+      {
+        title: "Growth",
+        items: [
+          "SEO + GEO so you show up on Google and in ChatGPT / Gemini answers",
+          "Conversion tracking across ads, site and WhatsApp",
+          "Monthly growth review call"
+        ]
+      },
+      {
+        title: "Handover",
+        items: ["Daily backups and server setup", "6 months free support", "Documentation for your team"]
+      }
+    ],
+    ctaText: "Book a planning call",
+    ctaLink: "/contact?package=scale"
   }
 ];
 
-export const pricingTable: PricingRow[] = [
-  { service: "Landing Page", package: "Starter", priceBDT: "৳8,000 – 15,000", priceUSD: "$99 – 150", category: "Web Development" },
-  { service: "Business Website", package: "Standard", priceBDT: "৳18,000 – 40,000", priceUSD: "$250 – 450", category: "Web Development" },
-  { service: "E-commerce Website", package: "Growth (bKash + courier)", priceBDT: "৳30,000 – 80,000", priceUSD: "$500 – 1,200", category: "Web Development" },
-  { service: "Custom Web App / SaaS", package: "Custom MVP", priceBDT: "from ৳1,00,000", priceUSD: "from $1,500", category: "Web Development" },
-  { service: "AI Chatbot (Messenger/Web)", package: "Starter Setup", priceBDT: "৳10,000 setup + ৳2,500/mo", priceUSD: "$150 + $30/mo", category: "AI & Automation" },
-  { service: "WhatsApp Automation", package: "Standard Flow", priceBDT: "৳15,000 setup + ৳3,000/mo", priceUSD: "$200 + $40/mo", category: "AI & Automation" },
-  { service: "CRM / Lead Automation (n8n)", package: "Pro System", priceBDT: "৳25,000 – 60,000", priceUSD: "$350 – 800", category: "AI & Automation" },
-  { service: "AI Agent (Custom)", package: "Custom Architecture", priceBDT: "from ৳50,000", priceUSD: "from $700", category: "AI & Automation" },
-  { service: "SEO (Search Engine Optimization)", package: "Project or Monthly", priceBDT: "Custom quote", priceUSD: "Custom quote", category: "SEO, GEO & Tracking" },
-  { service: "GEO (AI search optimization)", package: "Project or Monthly", priceBDT: "Custom quote", priceUSD: "Custom quote", category: "SEO, GEO & Tracking" },
-  { service: "Pixel + CAPI Tracking Setup", package: "One-time Setup", priceBDT: "৳8,000 – 15,000", priceUSD: "$100 – 200", category: "SEO, GEO & Tracking" },
-  { service: "Booking / Inventory System", package: "Custom Build", priceBDT: "৳50,000 – 1,50,000", priceUSD: "$700 – 2,000", category: "Custom Software" },
-  { service: "ERP / CRM Software", package: "Enterprise Custom", priceBDT: "from ৳1,50,000", priceUSD: "from $2,000", category: "Custom Software" },
-  { service: "Payment Gateway Integration", package: "bKash / Nagad / Stripe", priceBDT: "৳6,000 – 15,000", priceUSD: "$80 – 200", category: "API & Integrations" },
-  { service: "Courier / Third-party API", package: "Steadfast / Pathao Sync", priceBDT: "৳6,000 – 20,000", priceUSD: "$80 – 250", category: "API & Integrations" }
+/** Rows for the side-by-side comparison table on /pricing. */
+export const comparisonRows: { label: string; values: [boolean | string, boolean | string, boolean | string] }[] = [
+  { label: "Custom design, mobile-first", values: [true, true, true] },
+  { label: "Pages", values: ["Up to 5", "Full store", "Custom app"] },
+  { label: "WhatsApp / Messenger order button", values: [true, true, true] },
+  { label: "Meta Pixel + Conversions API", values: [true, true, true] },
+  { label: "Online store + admin dashboard", values: [false, true, true] },
+  { label: "bKash / Nagad payment", values: [false, true, true] },
+  { label: "Courier booking (Steadfast / Pathao)", values: [false, true, true] },
+  { label: "Fake-order check", values: [false, true, true] },
+  { label: "AI assistant (Bangla)", values: [false, "3 months incl.", "Custom agent"] },
+  { label: "WhatsApp Business API automation", values: [false, false, true] },
+  { label: "CRM / booking / custom software", values: [false, false, true] },
+  { label: "SEO", values: ["Basic", "Store SEO", "SEO + GEO"] },
+  { label: "Delivery time", values: ["5–7 days", "14–21 days", "4–6 weeks"] },
+  { label: "Free support", values: ["1 month", "3 months", "6 months"] }
 ];
 
 export const pricingNotes = {
-  paymentTerms: "50% advance to start development, 50% upon final delivery & sign-off. Monthly services billed in advance.",
-  thirdPartyNotice: "Ad budget, custom domain registration, cloud hosting, and third-party API usage costs (Meta, OpenAI, etc.) are paid directly by the client.",
-  guaranteeNotice: "Every project comes with fixed-price clarity before we begin, 2 revision rounds, and free bug-fix warranty support."
+  paymentTerms:
+    "50% to start, 50% when you have checked everything and are happy. You see the work every week before the final payment.",
+  thirdPartyNotice:
+    "Domain, hosting, ad budget and API usage (Meta, AI, SMS) are paid by you directly to those companies, so every account stays in your name. We tell you the exact cost before we start.",
+  guaranteeNotice:
+    "Fixed price before we start — no surprise bills. Two rounds of changes included. If something we built breaks during your support period, we fix it free.",
+  aiNotice:
+    "After the included months, the AI assistant costs ৳2,500/month (hosting, AI usage and updates). You can stop it any time."
 };
+
+export function getPackage(id: PackageId) {
+  return packages.find((p) => p.id === id)!;
+}

@@ -10,8 +10,8 @@ export function Reveal({
   children,
   className,
   delay = 0,
-  duration = 0.9,
-  yOffset = 32
+  duration = 0.6,
+  yOffset = 16
 }: {
   children: React.ReactNode;
   className?: string;
@@ -47,7 +47,7 @@ export function Reveal({
 export function StaggerContainer({
   children,
   className,
-  staggerDelay = 0.08
+  staggerDelay = 0.06
 }: {
   children: React.ReactNode;
   className?: string;
@@ -61,7 +61,8 @@ export function StaggerContainer({
         const items = ref.current ? Array.from(ref.current.children) : [];
         gsap.from(items, {
           autoAlpha: 0,
-          y: 28,
+          y: 14,
+          duration: 0.55,
           stagger: staggerDelay,
           scrollTrigger: { trigger: ref.current, start: TRIGGER_START, once: true }
         });

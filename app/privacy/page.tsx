@@ -70,7 +70,7 @@ export default function PrivacyPage() {
             <>
               <p>For questions regarding our privacy practices or to request data deletion, contact us at:</p>
               <p className="text-fg">
-                ScaleUp Web, {siteConfig.address.street}, {siteConfig.address.area}, Dhaka, Bangladesh.
+                ScaleUp Web, Dhaka, Bangladesh.
                 <br />
                 Email: <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>
                 <br />

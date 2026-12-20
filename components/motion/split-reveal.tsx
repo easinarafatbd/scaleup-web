@@ -21,11 +21,12 @@ export function SplitReveal({
     () => {
       gsap.matchMedia().add(MOTION_OK, () => {
         gsap.from(".split-line", {
-          yPercent: 110,
-          duration: 1.1,
+          yPercent: 60,
+          autoAlpha: 0,
+          duration: 0.7,
           ease: "expo.out",
           delay,
-          stagger: 0.09,
+          stagger: 0.06,
           scrollTrigger: { trigger: ref.current, start: "top 90%", once: true }
         });
       });

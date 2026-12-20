@@ -107,9 +107,7 @@ export function siteGraph() {
         founder: { "@id": ids.founder },
         address: {
           "@type": "PostalAddress",
-          streetAddress: siteConfig.address.street,
           addressLocality: siteConfig.address.city,
-          postalCode: siteConfig.address.postalCode,
           addressCountry: "BD"
         },
         geo: { "@type": "GeoCoordinates", latitude: 23.7602, longitude: 90.3923 },

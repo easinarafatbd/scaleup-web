@@ -10,7 +10,7 @@ import { Reveal } from "@/components/motion/reveal";
 /** `showPartner`: the small Next Leaders card under the photo (off on /about, which has its own section). */
 export function FounderSection({ showPartner = true }: { showPartner?: boolean } = {}) {
   return (
-    <section className="border-t border-line bg-ink-alt py-28 sm:py-36">
+    <section className="border-t border-line bg-ink-alt py-24 sm:py-32">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-16 px-5 sm:px-8 lg:grid-cols-12">
         <div className="lg:col-span-4">
           <Reveal delay={0.1}>
@@ -74,7 +74,7 @@ export function FounderSection({ showPartner = true }: { showPartner?: boolean }
 
         <div className="lg:col-span-8">
           <Reveal>
-            <p className="font-display text-3xl font-medium leading-[1.2] text-fg sm:text-[2.6rem]">
+            <p className="font-display text-2xl font-medium leading-[1.25] text-fg sm:text-[2.1rem]">
               “I kept watching great Bangladeshi businesses burn lakhs on ads with slow sites, no
               tracking and unanswered inboxes.{" "}
               <span className="serif-accent text-accent">So I started fixing that.</span>”

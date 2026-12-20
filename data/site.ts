@@ -7,15 +7,12 @@ export interface SiteConfig {
   phone: string;
   whatsappNumber: string; // e.g. "8801645650504" (no + for wa.me)
   whatsappDisplay: string; // "+880 1645-650504"
+  /** City only: we work remotely with clients, there is no public office. */
   address: {
-    street: string;
-    area: string;
     city: string;
     country: string;
-    postalCode: string;
   };
   officeHours: string;
-  tradeLicense: string;
   socials: {
     facebook: string;
     linkedin: string;
@@ -27,23 +24,19 @@ export interface SiteConfig {
 
 export const siteConfig: SiteConfig = {
   name: "ScaleUp Web",
-  tagline: "We build websites and AI systems that bring you more customers.",
+  tagline: "Websites, AI assistants and order automation for businesses that sell on Facebook.",
   description:
-    "ScaleUp Web helps Bangladeshi and international businesses grow with ultra-fast websites, AI chatbots, WhatsApp automation, SEO and GEO that get you found on Google and in AI search, and tracking that counts every sale.",
+    "ScaleUp Web is a Dhaka web and AI studio. We build fast websites and online stores, connect bKash and courier, and add Bangla AI assistants to Messenger and WhatsApp — so Bangladeshi businesses stop losing orders in the inbox. Three fixed-price packages from ৳15,000.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://scaleupweb.xyz",
   contactEmail: process.env.CONTACT_EMAIL || "hello@scaleupweb.xyz",
   phone: "+8801645650504",
   whatsappNumber: "8801645650504",
   whatsappDisplay: "+880 1645-650504",
   address: {
-    street: "Tejgaon Commercial Area",
-    area: "Tejgaon / Farmgate",
     city: "Dhaka",
     country: "Bangladesh",
-    postalCode: "1215",
   },
-  officeHours: "Saturday - Thursday: 10:00 AM - 10:00 PM (GMT+6)",
-  tradeLicense: "TRAD/DSCC/019482/2024",
+  officeHours: "Saturday – Thursday, 10 AM – 10 PM (Dhaka time)",
   socials: {
     facebook: "https://facebook.com/scaleupweb",
     linkedin: "https://linkedin.com/company/scaleupweb",
@@ -59,3 +52,14 @@ export function getWhatsAppUrl(message?: string) {
       );
   return `https://wa.me/${siteConfig.whatsappNumber}?text=${text}`;
 }
+
+/**
+ * The explainer video under the hero. Put the file in /public/video and set `src`
+ * (e.g. "/video/scaleup-intro.mp4"). While `src` is empty a "coming soon" frame shows.
+ */
+export const heroVideo = {
+  src: "",
+  poster: "",
+  title: "See how ScaleUp Web turns Facebook messages into booked orders",
+  length: "90 sec"
+};

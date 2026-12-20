@@ -2,7 +2,10 @@ import { pageMetadata } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { serviceCategories, getServiceBySlug, getCategoryBySlug, formatStartingPrice } from "@/data/services";
+import { serviceCategories, getServiceBySlug, getCategoryBySlug, serviceIncludedIn } from "@/data/services";
+import { packages, getPackage, type PackageId } from "@/data/pricing";
+
+const packageOrder: PackageId[] = ["launch", "grow", "scale"];
 import { getWhatsAppUrl, siteConfig } from "@/data/site";
 import { PageHero } from "@/components/page/page-hero";
 import { SectionHead } from "@/components/page/section-head";
@@ -33,9 +36,6 @@ export async function generateMetadata({
   });
 }
 
-function formatPrice(p: number | string, prefix: string) {
-  return typeof p === "number" ? `${prefix}${p.toLocaleString()}` : p;
-}
 
 export default async function ServiceDetailPage({
   params
@@ -47,6 +47,8 @@ export default async function ServiceDetailPage({
   const category = getCategoryBySlug(resolved.category);
   if (!service || !category) notFound();
 
+  const includedIn = serviceIncludedIn[service.slug] ?? "scale";
+  const startPkg = getPackage(includedIn);
   const siblings = category.services.filter((s) => s.slug !== service.slug);
   // "AI Chatbot (Messenger & Website)" → plain "AI Chatbot" + serif "Messenger & Website"
   const paren = service.title.match(/^(.*?)\s*\((.+)\)\s*$/);
@@ -64,17 +66,11 @@ export default async function ServiceDetailPage({
       telephone: siteConfig.phone,
       address: {
         "@type": "PostalAddress",
-        streetAddress: siteConfig.address.street,
-        addressLocality: siteConfig.address.area,
-        addressRegion: siteConfig.address.city,
+        addressLocality: siteConfig.address.city,
         addressCountry: "BD"
       }
     },
-    areaServed: { "@type": "Country", name: "Bangladesh" },
-    // Quoted-per-project services have no fixed price to publish.
-    ...(service.startingPriceBDT > 0 && {
-      offers: { "@type": "Offer", price: service.startingPriceBDT, priceCurrency: "BDT" }
-    })
+    areaServed: { "@type": "Country", name: "Bangladesh" }
   };
 
   return (
@@ -97,10 +93,10 @@ export default async function ServiceDetailPage({
           <div className="flex gap-10">
             <div>
               <div className="font-display text-4xl font-semibold tracking-[-0.04em] text-fg">
-                {formatStartingPrice(service.startingPriceBDT)}
+                {startPkg.name}
               </div>
               <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-2">
-                {service.startingPriceUSD > 0 ? `From · $${service.startingPriceUSD}` : "Priced per project"}
+                Included from · {startPkg.priceBDT}
               </div>
             </div>
             <div>
@@ -208,62 +204,46 @@ export default async function ServiceDetailPage({
       <section className="border-t border-line py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <SectionHead
-            index="05"
-            label="Packages"
-            title="Fixed-price"
-            accent="tiers."
-            intro="Pick a tier, or ask for a custom scope. The price you see is the price you pay."
+            title="Which package"
+            accent="includes this?"
+            intro="We don't sell services one by one. This service is part of the packages below — fixed price, everything else included."
           />
-          <div className="mx-auto mt-14 grid max-w-5xl grid-cols-1 gap-4 md:grid-cols-2">
-            {service.packages.map((pkg) => {
-              const popular = !!pkg.popular;
+          <div className="mt-14 grid grid-cols-1 gap-4 md:grid-cols-3">
+            {packages.map((pkg) => {
+              const included = packageOrder.indexOf(pkg.id) >= packageOrder.indexOf(includedIn);
               return (
                 <div
-                  key={pkg.name}
+                  key={pkg.id}
                   className={cn(
-                    "flex flex-col rounded-[1.75rem] p-8 sm:p-10",
-                    popular ? "bg-fg text-ink" : "border border-line bg-surface text-fg"
+                    "flex flex-col rounded-[1.5rem] border p-7",
+                    pkg.id === includedIn ? "border-accent/50 bg-surface" : "border-line bg-surface/50",
+                    !included && "opacity-55"
                   )}
                 >
                   <div className="flex items-center justify-between">
-                    <h3 className="font-display text-2xl font-semibold">{pkg.name}</h3>
-                    {popular && (
-                      <span className="rounded-full bg-accent px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-accent-ink">
-                        Most chosen
-                      </span>
+                    <h3 className="font-display text-xl font-semibold text-fg">{pkg.name}</h3>
+                    {pkg.id === includedIn && (
+                      <span className="rounded-full bg-accent px-3 py-1 text-[11px] text-accent-ink">Starts here</span>
                     )}
                   </div>
-                  <div
-                    className={cn(
-                      "font-display mt-8 font-semibold leading-tight tracking-[-0.04em]",
-                      formatPrice(pkg.priceBDT, "৳").length > 10 ? "text-3xl" : "text-5xl"
-                    )}
-                  >
-                    {formatPrice(pkg.priceBDT, "৳")}
-                  </div>
-                  <div className={cn("mt-2 font-mono text-[11px] uppercase tracking-[0.14em]", popular ? "text-ink/50" : "text-muted-2")}>
-                    {formatPrice(pkg.priceUSD, "$")} · {pkg.duration}
-                  </div>
-                  <ul className={cn("mt-8 flex-1 space-y-3 border-t pt-8 text-sm", popular ? "border-ink/15" : "border-line")}>
-                    {pkg.features.map((f) => (
-                      <li key={f} className="flex gap-3">
-                        <span className="mt-[0.55em] h-1 w-1 shrink-0 rounded-full bg-accent" />
-                        <span className={popular ? "text-ink/80" : "text-muted"}>{f}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <Button
-                    href={`/contact?service=${service.slug}&package=${encodeURIComponent(pkg.name)}`}
-                    variant={popular ? "primary" : "secondary"}
-                    size="lg"
-                    className={cn("mt-10 w-full", popular && "before:bg-ink hover:text-fg")}
-                  >
-                    Get started <ArrowUpRight className="h-4 w-4" />
-                  </Button>
+                  <div className="font-display mt-5 text-3xl font-semibold tracking-[-0.03em] text-fg">{pkg.priceBDT}</div>
+                  <div className="mt-1 text-xs text-muted-2">{pkg.priceUSD} · {pkg.timeline}</div>
+                  <p className="mt-5 flex-1 text-sm leading-relaxed text-muted">
+                    {included ? `Includes ${service.title}. ${pkg.outcome}` : `Doesn't include ${service.title}.`}
+                  </p>
+                  {included && (
+                    <Button href={pkg.ctaLink} variant={pkg.id === includedIn ? "primary" : "secondary"} size="md" className="mt-6 w-full">
+                      {pkg.ctaText} <ArrowUpRight className="h-4 w-4" />
+                    </Button>
+                  )}
                 </div>
               );
             })}
           </div>
+          <p className="mt-6 text-sm text-muted">
+            See everything each package includes on the{" "}
+            <Link href="/pricing" className="text-fg underline underline-offset-4">pricing page</Link>.
+          </p>
 
           {/* Stack */}
           <div className="mt-20 flex flex-col gap-5 border-t border-line pt-8 md:flex-row md:items-center">
@@ -312,7 +292,7 @@ export default async function ServiceDetailPage({
                   </span>
                   <span className="flex items-center gap-4">
                     <span className="hidden font-mono text-[11px] uppercase tracking-[0.14em] text-muted-2 sm:inline">
-                      {s.startingPriceBDT > 0 ? `From ৳${s.startingPriceBDT.toLocaleString()}` : "Custom quote"}
+                      {`In ${getPackage(serviceIncludedIn[s.slug] ?? "scale").name}`}
                     </span>
                     <ArrowUpRight className="h-5 w-5 text-muted-2 transition-all group-hover:rotate-45 group-hover:text-accent" />
                   </span>

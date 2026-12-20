@@ -53,3 +53,13 @@ Visitor ──► Cloudflare (SSL) ──► "home-server" tunnel (cloudflared, 
 - `llms.txt` — AI assistant der jonno studio er summary (site er data theke automatic).
 - Structured data: Organization, WebSite, Person (Easin Arafat), ProfilePage, FAQ, Breadcrumb, Service.
 - `/easin-arafat` — founder profile page. Brand favicon ar share image.
+
+## AI assistant (website chat) chalu kora
+
+Chat ta `/api/chat` diye kaj kore. API key shudhu server er `.env` e thake, browser e jay na.
+
+1. Free Gemini key: <https://aistudio.google.com/apikey> → `.env` e `AI_API_KEY=...` bosao.
+2. (Optional) Backup hishebe free Groq key: <https://console.groq.com/keys> → `AI_FALLBACK_API_KEY=...`.
+3. `docker compose up -d --build`
+4. Free limit er bhitore thakte `AI_DAILY_LIMIT` (default 800 reply/din). Limit shesh hole chat WhatsApp e pathiye dey.
+5. Assistant ja jane (package, dam, project, FAQ) sob `data/` folder theke ashe — data bodlale uttor o bodlay.

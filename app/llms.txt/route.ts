@@ -1,6 +1,6 @@
 import { siteConfig } from "@/data/site";
 import { founderData } from "@/data/team";
-import { serviceCategories, formatStartingPrice } from "@/data/services";
+import { serviceCategories, servicePackage } from "@/data/services";
 import { projectsData } from "@/data/projects";
 import { nextLeaders } from "@/data/partners";
 import { homeFAQList } from "@/data/faq";
@@ -24,7 +24,7 @@ export function GET() {
     "## Key facts",
     `- Founder: ${founderData.name} (${founderData.role}) — ${u}${FOUNDER_PATH}`,
     `- Founder LinkedIn: ${founderData.linkedin}`,
-    `- Location: ${siteConfig.address.street}, ${siteConfig.address.city}, ${siteConfig.address.country}`,
+    `- Location: ${siteConfig.address.city}, ${siteConfig.address.country}`,
     `- Hours: ${siteConfig.officeHours}`,
     `- Contact: ${siteConfig.contactEmail} · WhatsApp ${siteConfig.whatsappDisplay}`,
     `- Partnership: tech partner of ${nextLeaders.company} (${nextLeaders.person})`,
@@ -36,7 +36,7 @@ export function GET() {
   for (const cat of serviceCategories) {
     lines.push(`- [${cat.title}](${u}/services/${cat.slug}): ${cat.shortDesc}`);
     for (const s of cat.services) {
-      lines.push(`  - [${s.title}](${u}/services/${cat.slug}/${s.slug}) — ${s.shortPitch} (from ${formatStartingPrice(s.startingPriceBDT)})`);
+      lines.push(`  - [${s.title}](${u}/services/${cat.slug}/${s.slug}) — ${s.shortPitch} (in the ${servicePackage(s.slug).name} package, ${servicePackage(s.slug).priceBDT})`);
     }
   }
 

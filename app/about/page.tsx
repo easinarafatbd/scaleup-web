@@ -1,11 +1,10 @@
 import { pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/data/site";
-import { statsData } from "@/data/stats";
+import { studioFacts } from "@/data/stats";
 import { techStackList } from "@/data/clients";
 import { PageHero } from "@/components/page/page-hero";
 import { SectionHead } from "@/components/page/section-head";
 import { Reveal } from "@/components/motion/reveal";
-import { Counter } from "@/components/motion/counter";
 import { FounderSection } from "@/components/sections/founder-section";
 import { PartnerSection } from "@/components/sections/partner-section";
 import { TeamSection } from "@/components/sections/team-section";
@@ -29,35 +28,28 @@ const principles = [
   },
   {
     title: "Talk to the builders",
-    body: "No account managers in the middle. You work directly with the engineers designing and coding your system."
+    body: "No account managers in the middle. You talk to the founder and the people actually building your system."
   }
 ];
 
 export default function AboutPage() {
-  const stats = statsData.filter((s) => s.value > 0);
-
   return (
     <>
       <PageHero
         label="The studio"
         meta={`${siteConfig.address.city}, ${siteConfig.address.country} · Est. 2023`}
-        title={["Small studio.", "Serious"]}
-        accent="engineering."
-        intro="ScaleUp Web is an engineering-first studio in Dhaka. We bring modern web tech, AI, SEO and honest tracking together so growing businesses can sell more with less manual work."
+        title={["A small studio", "that builds"]}
+        accent="real things."
+        intro="ScaleUp Web is a web and AI studio in Dhaka. We build websites, online stores and automation for businesses that sell on Facebook — and we run our own live products, so we know what it takes to make software earn money."
       />
 
-      {/* Stats band */}
+      {/* Facts */}
       <section className="border-y border-line bg-ink-alt">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 px-5 sm:grid-cols-3 sm:px-8">
-          {stats.map((s, i) => (
-            <div
-              key={s.id}
-              className={`py-10 sm:py-12 ${i > 0 ? "border-t border-line sm:border-l sm:border-t-0 sm:pl-6" : "sm:pr-6"}`}
-            >
-              <div className="font-display text-6xl font-semibold tracking-[-0.06em] text-fg">
-                <Counter value={s.value} suffix={s.suffix} />
-              </div>
-              <div className="mt-3 text-sm text-fg">{s.label}</div>
+        <div className="mx-auto grid max-w-7xl grid-cols-2 px-5 sm:px-8 lg:grid-cols-4">
+          {studioFacts.map((f, i) => (
+            <div key={f.id} className={`py-10 ${i > 0 ? "lg:border-l lg:border-line lg:pl-6" : ""} ${i % 2 ? "border-l border-line pl-6 lg:pl-6" : ""}`}>
+              <div className="font-display text-4xl font-semibold tracking-[-0.04em] text-fg">{f.value}</div>
+              <div className="mt-2 text-sm text-muted">{f.label}</div>
             </div>
           ))}
         </div>
@@ -72,7 +64,7 @@ export default function AboutPage() {
       {/* Principles */}
       <section className="border-t border-line py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <SectionHead index="02" label="Principles" title="How we" accent="work." size="lg" />
+          <SectionHead title="What we" accent="stand for." />
           <div className="mt-16 grid grid-cols-1 border-t border-line md:grid-cols-3">
             {principles.map((p, i) => (
               <Reveal
@@ -80,7 +72,7 @@ export default function AboutPage() {
                 delay={i * 0.08}
                 className={`py-10 md:px-8 ${i === 0 ? "md:pl-0" : "border-t border-line md:border-l md:border-t-0"}`}
               >
-                <div className="font-display text-[5rem] font-semibold leading-none tracking-[-0.06em] text-accent">
+                <div className="font-display text-5xl font-semibold leading-none tracking-[-0.06em] text-accent">
                   {i + 1}
                 </div>
                 <h3 className="font-display mt-6 text-2xl font-semibold text-fg">{p.title}</h3>
@@ -105,7 +97,7 @@ export default function AboutPage() {
             {techStackList.map((t) => (
               <span
                 key={t.name}
-                className="font-display rounded-full border border-line-strong px-6 py-3 text-xl font-semibold text-fg transition-colors hover:border-accent hover:text-accent sm:text-2xl"
+                className="rounded-full border border-line-strong px-5 py-2.5 text-[15px] font-medium text-fg"
               >
                 {t.name}
               </span>
@@ -114,29 +106,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Legal identity */}
-      <section className="border-t border-line py-16">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-2">Registered business</div>
-          <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-3">
-            {[
-              { label: "Trade license", value: siteConfig.tradeLicense },
-              { label: "Jurisdiction", value: "Dhaka South City Corporation (DSCC)" },
-              {
-                label: "Head office",
-                value: `${siteConfig.address.street}, ${siteConfig.address.area}, ${siteConfig.address.city}`
-              }
-            ].map((f) => (
-              <div key={f.label} className="border-t border-line pt-4">
-                <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-2">{f.label}</div>
-                <div className="mt-2 text-sm text-fg">{f.value}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <CTABannerSection index="04" eyebrow="Want to work with us?" line1="Say hello" line2="to the" accent="team." />
+      <CTABannerSection index="04" eyebrow="Want to work with us?" line1="Let\u2019s talk about" line2="your" accent="business." />
     </>
   );
 }

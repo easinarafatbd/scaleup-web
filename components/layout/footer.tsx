@@ -35,11 +35,11 @@ export function Footer() {
       links: serviceCategories.map((c) => ({ href: `/services/${c.slug}`, label: c.title }))
     },
     {
-      title: "Studio",
+      title: "Company",
       links: [
-        { href: "/work", label: "Case studies" },
+        { href: "/work", label: "Our work" },
         { href: "/pricing", label: "Pricing" },
-        { href: "/about", label: "About the studio" },
+        { href: "/about", label: "About us" },
         { href: "/easin-arafat", label: "Easin Arafat, founder" },
         { href: "/free-audit", label: "Free audit" },
         { href: "/contact", label: "Contact" }
@@ -62,8 +62,8 @@ export function Footer() {
           <div className="lg:col-span-5">
             <Logo />
             <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-muted">
-              An independent studio from Dhaka building fast websites, AI automation and tracked
-              growth systems for ambitious businesses.
+              A web &amp; AI studio from Dhaka. Websites, online stores, Bangla AI assistants and
+              order automation for businesses that sell on Facebook.
             </p>
 
             <div className="mt-8 space-y-1">
@@ -123,14 +123,13 @@ export function Footer() {
             <a href={siteConfig.socials.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-fg">
               LinkedIn
             </a>
-            <span className="normal-case tracking-normal">Lic. {siteConfig.tradeLicense}</span>
           </div>
         </div>
       </div>
 
       {/* Giant wordmark */}
       <div aria-hidden className="pointer-events-none select-none px-2">
-        <div className="font-display text-center text-[21vw] font-bold leading-[0.78] tracking-[-0.06em] text-fg/[0.06]">
+        <div className="font-display text-center text-[16vw] font-bold leading-[0.78] tracking-[-0.06em] text-fg/[0.04]">
           ScaleUp
         </div>
       </div>

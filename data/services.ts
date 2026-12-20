@@ -1,3 +1,5 @@
+import { getPackage, type PackageId } from "@/data/pricing";
+
 export interface ServicePackage {
   name: string;
   priceBDT: number | string;
@@ -49,6 +51,29 @@ export function lowestStartingPriceBDT(services: SubService[]) {
   const prices = services.map((s) => s.startingPriceBDT).filter((p) => p > 0);
   return prices.length ? Math.min(...prices) : 0;
 }
+
+/** "Grow" — the first package that includes this service. */
+export function servicePackage(slug: string) {
+  return getPackage(serviceIncludedIn[slug] ?? "scale");
+}
+
+/** Which of the three packages includes each service (lowest package first). */
+export const serviceIncludedIn: Record<string, PackageId> = {
+  "landing-page": "launch",
+  "business-website": "launch",
+  "tracking-pixel-capi": "launch",
+  "ecommerce-website": "grow",
+  "ai-chatbot": "grow",
+  "payment-gateway-integration": "grow",
+  "courier-api-integration": "grow",
+  seo: "grow",
+  "custom-web-application": "scale",
+  "whatsapp-automation": "scale",
+  "crm-lead-automation": "scale",
+  geo: "scale",
+  "erp-crm-systems": "scale",
+  "inventory-booking-systems": "scale"
+};
 
 export const serviceCategories: ServiceCategory[] = [
   {

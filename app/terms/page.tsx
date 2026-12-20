@@ -1,5 +1,4 @@
 import { pageMetadata } from "@/lib/seo";
-import { siteConfig } from "@/data/site";
 import { LegalPage } from "@/components/page/legal-page";
 
 export const metadata = pageMetadata({
@@ -17,7 +16,7 @@ export default function TermsPage() {
       intro={
         <p>
           These Terms govern the engagement and delivery of web development, AI automation, SEO and tracking systems provided
-          by ScaleUp Web (Trade License: {siteConfig.tradeLicense}).
+          by ScaleUp Web.
         </p>
       }
       sections={[

@@ -1,7 +1,7 @@
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { serviceCategories } from "@/data/services";
+import { serviceCategories, servicePackage } from "@/data/services";
 import { PageHero } from "@/components/page/page-hero";
 import { Reveal } from "@/components/motion/reveal";
 import { CTABannerSection } from "@/components/sections/cta-banner";
@@ -86,7 +86,7 @@ export default function ServicesPage() {
                       <p className="mt-2 max-w-lg text-sm leading-relaxed text-muted">{s.shortPitch}</p>
                       <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-2">
                         <span>
-                          {s.startingPriceBDT > 0 ? <>From <span className="text-fg">৳{s.startingPriceBDT.toLocaleString()}</span></> : <span className="text-fg">Custom quote</span>}
+                          In <span className="text-fg">{servicePackage(s.slug).name}</span> · {servicePackage(s.slug).priceBDT}
                         </span>
                         <span>{s.timeline}</span>
                       </div>

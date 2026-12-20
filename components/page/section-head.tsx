@@ -32,7 +32,7 @@ export function SectionHead({
         <SplitReveal
           className={cn(
             "font-display font-semibold leading-[0.95] text-fg",
-            size === "lg" ? "text-5xl sm:text-7xl" : "text-4xl sm:text-6xl"
+            size === "lg" ? "text-4xl sm:text-6xl" : "text-[2.1rem] sm:text-5xl"
           )}
           lines={lines}
         />

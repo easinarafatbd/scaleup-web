@@ -1,57 +1,64 @@
 @import "tailwindcss";
 
 /* =========================================================================
-   DESIGN TOKENS — "Midnight Blue"
-   Midnight navy + porcelain, royal-blue brand accent,
-   ice-blue for the serif-italic headline words.
+   DESIGN TOKENS — "Clean White & Bright Blue"
+   White first, one bright blue gradient for every primary action and
+   highlighted word. Dark mode is optional (html.dark).
 ========================================================================= */
 
 :root {
+  --background: #ffffff;
+  --background-alt: #f4f7ff;
+  --foreground: #0b1533;
+  --surface: #ffffff;
+  --surface-elevated: #eef3ff;
+  --surface-glass: rgba(255, 255, 255, 0.82);
+  --border: rgba(17, 40, 110, 0.09);
+  --border-strong: rgba(17, 40, 110, 0.16);
+  --border-focus: rgba(37, 99, 235, 0.55);
+  --muted: #56627e;
+  --muted-dark: #8791a8;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: #2563eb;
+  --accent-ink: #ffffff;
+  --primary: var(--accent);
+  --primary-hover: var(--accent-hover);
+  --primary-glow: rgba(37, 99, 235, 0.22);
+  --accent-glow: rgba(37, 99, 235, 0.22);
+  --success: #15935a;
+  --warning: #b7791f;
+  /* The brand gradient: deep blue → bright blue → sky */
+  --brand-gradient: linear-gradient(120deg, #1d4ed8 0%, #2563eb 38%, #3b82f6 68%, #38bdf8 100%);
+  --brand-gradient-soft: linear-gradient(135deg, #eef4ff 0%, #e0ecff 50%, #e6f6ff 100%);
+  --card-shadow: 0 1px 2px rgba(15, 35, 95, 0.04), 0 12px 32px -16px rgba(15, 35, 95, 0.14);
+  --card-shadow-hover: 0 2px 4px rgba(15, 35, 95, 0.05), 0 24px 48px -20px rgba(37, 99, 235, 0.28);
+}
+
+html.dark {
   --background: #060a14;
   --background-alt: #0a0f1c;
   --foreground: #e8ecf4;
   --surface: #0e1424;
   --surface-elevated: #141b2e;
-  --surface-glass: rgba(8, 12, 24, 0.72);
+  --surface-glass: rgba(8, 12, 24, 0.75);
   --border: rgba(200, 214, 255, 0.09);
   --border-strong: rgba(200, 214, 255, 0.18);
-  --border-focus: rgba(59, 107, 255, 0.6);
+  --border-focus: rgba(59, 130, 246, 0.6);
   --muted: #8b95ab;
   --muted-dark: #5d6780;
-  --accent: #3b6bff;
-  --accent-hover: #5a83ff;
-  --accent-soft: #afc3ff;
+  --accent: #3b82f6;
+  --accent-hover: #60a5fa;
+  --accent-soft: #93c5fd;
   --accent-ink: #ffffff;
-  --primary: var(--accent);
-  --primary-hover: var(--accent-hover);
-  --primary-glow: rgba(59, 107, 255, 0.28);
-  --accent-glow: rgba(59, 107, 255, 0.28);
+  --primary-glow: rgba(59, 130, 246, 0.28);
+  --accent-glow: rgba(59, 130, 246, 0.28);
   --success: #6fd6a8;
   --warning: #e7c27a;
-  --grain-opacity: 0.06;
-}
-
-html.light {
-  --background: #f4f6fa;
-  --background-alt: #eaeef6;
-  --foreground: #0a1020;
-  --surface: #ffffff;
-  --surface-elevated: #e3e8f2;
-  --surface-glass: rgba(244, 246, 250, 0.8);
-  --border: rgba(10, 16, 32, 0.1);
-  --border-strong: rgba(10, 16, 32, 0.2);
-  --border-focus: rgba(36, 73, 232, 0.6);
-  --muted: #56607a;
-  --muted-dark: #3f4860;
-  --accent: #2449e8;
-  --accent-hover: #1a3bd0;
-  --accent-soft: #2449e8;
-  --accent-ink: #ffffff;
-  --primary-glow: rgba(36, 73, 232, 0.16);
-  --accent-glow: rgba(36, 73, 232, 0.16);
-  --success: #1f8a5b;
-  --warning: #a8761c;
-  --grain-opacity: 0.04;
+  --brand-gradient: linear-gradient(120deg, #2563eb 0%, #3b82f6 45%, #38bdf8 100%);
+  --brand-gradient-soft: linear-gradient(135deg, #0d1630 0%, #0b1a3a 100%);
+  --card-shadow: none;
+  --card-shadow-hover: 0 24px 48px -24px rgba(59, 130, 246, 0.35);
 }
 
 @theme inline {
@@ -110,50 +117,50 @@ body {
   letter-spacing: -0.045em;
 }
 
-/* Serif italic accent word inside headlines */
+/* Highlighted word inside headlines: same font, bright blue gradient. */
 .serif-accent {
-  font-family: var(--font-instrument-serif), Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.02em;
+  font-weight: inherit;
+  font-style: normal;
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* room so descenders aren't clipped by background-clip */
+  padding-bottom: 0.06em;
 }
 
-/* Serif accent words use the softer ice blue so headlines feel refined,
-   while buttons and numbers keep the strong royal blue. */
-.serif-accent.text-accent {
-  color: var(--accent-soft);
+/* Brand gradient helpers */
+.bg-brand-gradient { background-image: var(--brand-gradient); }
+.bg-brand-soft { background-image: var(--brand-gradient-soft); }
+.text-gradient-brand {
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-/* Inverted panels (bg-fg): keep the blue readable on the opposite background. */
-.bg-fg .serif-accent.text-accent {
-  color: var(--accent);
+/* Cards: white, soft shadow, lift on hover */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--card-shadow);
+  transition: box-shadow 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+}
+.card-hover:hover {
+  box-shadow: var(--card-shadow-hover);
+  border-color: color-mix(in oklab, var(--accent) 30%, transparent);
+  transform: translateY(-2px);
 }
 
-html.light .bg-fg .text-accent,
-html.light .bg-fg .serif-accent.text-accent {
-  color: #8fa9ff;
-}
-
-/* Film grain overlay */
-.grain {
-  pointer-events: none;
-  position: fixed;
-  inset: -50%;
-  z-index: 60;
-  width: 200%;
-  height: 200%;
-  opacity: var(--grain-opacity);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation: grain 8s steps(10) infinite;
-}
-
-@keyframes grain {
-  0%, 100% { transform: translate(0, 0); }
-  10% { transform: translate(-5%, -10%); }
-  30% { transform: translate(3%, -15%); }
-  50% { transform: translate(12%, 9%); }
-  70% { transform: translate(9%, 4%); }
-  90% { transform: translate(-1%, 7%); }
+/* Icon tile with the brand gradient */
+.icon-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.9rem;
+  background-image: var(--brand-gradient);
+  color: #fff;
+  box-shadow: 0 10px 24px -12px rgba(37, 99, 235, 0.7);
 }
 
 /* Hairline grid used behind hero + CTA */
@@ -166,159 +173,46 @@ html.light .bg-fg .serif-accent.text-accent {
 }
 
 /* =========================================================================
-   HERO — "planet rise" (beams, aurora, starfield, glowing horizon)
+   CALM ATMOSPHERE — one soft glow, no moving parts.
 ========================================================================= */
 
-/* Headline fades from full white at the top to slightly dimmer below. */
-.hero-grad {
-  background: linear-gradient(180deg, var(--foreground) 30%, color-mix(in oklab, var(--foreground) 62%, transparent) 110%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-/* Light rays fanning down from the top centre */
-.hero-beams {
-  position: absolute;
-  left: 50%;
-  top: -10%;
-  width: 160%;
-  height: 110%;
-  transform: translateX(-50%);
-  background: conic-gradient(
-    from 180deg at 50% 0%,
-    transparent 150deg,
-    color-mix(in oklab, var(--accent) 34%, transparent) 163deg,
-    transparent 170deg,
-    color-mix(in oklab, var(--accent-soft) 26%, transparent) 177deg,
-    transparent 182deg,
-    color-mix(in oklab, var(--accent) 30%, transparent) 190deg,
-    transparent 197deg,
-    color-mix(in oklab, var(--accent-soft) 20%, transparent) 204deg,
-    transparent 212deg
-  );
-  -webkit-mask-image: radial-gradient(ellipse 55% 75% at 50% 0%, #000 20%, transparent 75%);
-  mask-image: radial-gradient(ellipse 55% 75% at 50% 0%, #000 20%, transparent 75%);
-  filter: blur(8px);
-  animation: hero-beams 9s ease-in-out infinite alternate;
-}
-
-@keyframes hero-beams {
-  0% { opacity: 0.55; transform: translateX(-50%) rotate(-2deg); }
-  100% { opacity: 1; transform: translateX(-50%) rotate(2deg); }
-}
-
-/* Two slow-drifting aurora clouds */
-.hero-aurora {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(110px);
-  opacity: 0.7;
-}
-
-.hero-aurora-a {
-  left: 18%;
-  top: 22%;
-  height: 420px;
-  width: 520px;
-  background: radial-gradient(circle, var(--accent), transparent 65%);
-  animation: aurora-a 16s ease-in-out infinite alternate;
-}
-
-.hero-aurora-b {
-  right: 14%;
-  top: 34%;
-  height: 380px;
-  width: 480px;
-  background: radial-gradient(circle, #6d5dfc, transparent 65%);
-  opacity: 0.35;
-  animation: aurora-b 20s ease-in-out infinite alternate;
-}
-
-@keyframes aurora-a {
-  to { transform: translate(120px, 60px) scale(1.15); }
-}
-
-@keyframes aurora-b {
-  to { transform: translate(-140px, -40px) scale(0.9); }
-}
-
-/* Soft light that follows the cursor */
-.hero-cursor-light {
+.soft-glow {
   position: absolute;
   inset: 0;
-  background: radial-gradient(500px circle at var(--mx, 50%) var(--my, -500px), color-mix(in oklab, var(--accent) 12%, transparent), transparent 60%);
+  background:
+    radial-gradient(ellipse 55% 50% at 50% -10%, color-mix(in oklab, #3b82f6 18%, transparent), transparent 70%),
+    radial-gradient(ellipse 30% 30% at 90% 15%, color-mix(in oklab, #38bdf8 14%, transparent), transparent 70%),
+    radial-gradient(ellipse 30% 30% at 8% 30%, color-mix(in oklab, #2563eb 10%, transparent), transparent 70%);
 }
 
-/* Atmosphere glow behind the rising Earth */
-.hero-earth-atmosphere {
-  position: absolute;
-  inset: 6%;
-  border-radius: 9999px;
-  background: radial-gradient(circle at 50% 50%, transparent 58%, color-mix(in oklab, var(--accent) 30%, transparent) 66%, transparent 72%);
-  filter: blur(30px);
-  animation: atmosphere 7s ease-in-out infinite alternate;
+/* Fade-in used by small entrance animations (no JS needed). */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
 }
+.rise-in { animation: rise-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.rise-in-1 { animation-delay: 0.08s; }
+.rise-in-2 { animation-delay: 0.16s; }
+.rise-in-3 { animation-delay: 0.24s; }
+.rise-in-4 { animation-delay: 0.32s; }
 
-@keyframes atmosphere {
-  from { opacity: 0.6; transform: scale(0.99); }
-  to { opacity: 1; transform: scale(1.01); }
+/* Chat bubbles in the hero demo appear one by one */
+@keyframes bubble-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: none; }
 }
+.bubble { animation: bubble-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
 
-/* "Dhaka HQ" tag pinned to the globe marker via CSS anchor positioning.
-   Hidden in browsers without anchor support. */
-.globe-label {
-  display: none;
+@keyframes typing {
+  0%, 60%, 100% { opacity: 0.25; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-2px); }
 }
-
-@supports (position-anchor: --a) {
-  .globe-label {
-    display: inline-flex;
-    position: absolute;
-    position-anchor: --cobe-dhaka;
-    bottom: anchor(top);
-    left: anchor(center);
-    translate: -50% -8px;
-    align-items: center;
-    gap: 6px;
-    padding: 4px 10px;
-    border-radius: 9999px;
-    border: 1px solid var(--border-strong);
-    background: var(--surface-glass);
-    backdrop-filter: blur(10px);
-    font-family: var(--font-geist-mono), monospace;
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--foreground);
-    white-space: nowrap;
-    opacity: var(--cobe-visible-dhaka, 0);
-    filter: blur(calc((1 - var(--cobe-visible-dhaka, 0)) * 6px));
-    transition: opacity 0.4s, filter 0.4s;
-  }
-}
-
-@media (max-width: 640px) {
-  .hero-aurora-a { left: -10%; width: 360px; height: 320px; }
-  .hero-aurora-b { right: -20%; width: 320px; height: 300px; }
-}
-
-/* Primary CTA gets a soft halo in the hero */
-.hero-cta {
-  box-shadow: 0 10px 40px -10px var(--accent), 0 0 0 1px color-mix(in oklab, var(--accent-soft) 40%, transparent) inset;
-}
-
-/* Light mode: no stars, gentler light */
-html.light .starfield { display: none; }
-html.light .hero-aurora { opacity: 0.22; }
-html.light .hero-beams { opacity: 0.5; }
+.typing-dot { animation: typing 1.2s ease-in-out infinite; }
+.typing-dot:nth-child(2) { animation-delay: 0.15s; }
+.typing-dot:nth-child(3) { animation-delay: 0.3s; }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-beams,
-  .hero-aurora,
-  .hero-earth-atmosphere {
-    animation: none;
-  }
+  .rise-in, .bubble, .typing-dot { animation: none; }
 }
 
 /* Legacy utilities kept so inner pages still render */
@@ -427,10 +321,22 @@ html.light .hero-beams { opacity: 0.5; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .grain,
   .animate-marquee,
   .animate-marquee-slow,
   .animate-spin-slow {
     animation: none;
   }
+}
+
+/* Hero floating icons: slow, gentle bob. */
+@keyframes float-y {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50% { transform: translateY(-14px) rotate(var(--r, 0deg)); }
+}
+.float-icon {
+  animation: float-y var(--d, 6s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+@media (prefers-reduced-motion: reduce) {
+  .float-icon { animation: none; transform: rotate(var(--r, 0deg)); }
 }

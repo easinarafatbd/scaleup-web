@@ -1,8 +1,8 @@
 import { pageMetadata } from "@/lib/seo";
 export const metadata = pageMetadata({
-  title: "Pricing — Fixed-Price Bundles & Rate Card",
+  title: "Pricing — 3 Fixed-Price Packages",
   description:
-    "Transparent, fixed-price bundles and a service-by-service rate card in BDT and USD for websites, AI automation, SEO, GEO, tracking and integrations.",
+    "Three fixed-price packages in BDT and USD: Launch (৳15,000), Grow (৳45,000) and Scale (from ৳95,000) — websites, online stores, bKash and courier, Bangla AI assistants and automation.",
   path: "/pricing"
 });
 

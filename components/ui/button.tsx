@@ -30,22 +30,22 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     ref
   ) => {
     const baseStyles =
-      "group/btn relative isolate inline-flex items-center justify-center overflow-hidden rounded-full font-medium tracking-tight transition-[color,border-color,transform] duration-500 ease-out-expo focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-ink active:scale-[0.97] disabled:opacity-50 disabled:pointer-events-none select-none";
+      "group/btn relative isolate inline-flex items-center justify-center overflow-hidden rounded-full font-medium tracking-tight transition-[color,border-color,transform] duration-300 ease-out-expo focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-ink active:scale-[0.97] disabled:opacity-50 disabled:pointer-events-none select-none";
 
     // The ::before layer is the hover sweep.
     const sweep =
-      "before:absolute before:inset-0 before:-z-10 before:translate-y-[101%] before:rounded-full before:transition-transform before:duration-500 before:ease-out-expo hover:before:translate-y-0";
+      "before:absolute before:inset-0 before:-z-10 before:rounded-full before:opacity-0 before:transition-opacity before:duration-300 hover:before:opacity-100";
 
     const variants = {
-      primary: cn("bg-accent text-accent-ink before:bg-fg hover:text-ink", sweep),
-      cyan: cn("bg-accent text-accent-ink before:bg-fg hover:text-ink", sweep),
+      primary: cn("bg-brand-gradient text-white shadow-[0_10px_28px_-10px_rgba(37,99,235,0.75)] before:bg-white/15 hover:-translate-y-px", sweep),
+      cyan: cn("bg-accent text-accent-ink before:bg-[var(--accent-hover)]", sweep),
       light: cn("bg-fg text-ink before:bg-accent hover:text-accent-ink", sweep),
       secondary: cn(
-        "border border-line-strong bg-transparent text-fg before:bg-fg hover:text-ink hover:border-fg",
+        "border border-line-strong bg-surface text-fg before:bg-surface-2 hover:border-accent/40 hover:text-accent",
         sweep
       ),
       outline: cn(
-        "border border-line-strong bg-transparent text-fg before:bg-fg hover:text-ink hover:border-fg",
+        "border border-line-strong bg-surface text-fg before:bg-surface-2 hover:border-accent/40 hover:text-accent",
         sweep
       ),
       ghost: "bg-transparent text-muted hover:text-fg"

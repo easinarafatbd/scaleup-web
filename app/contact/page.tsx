@@ -8,34 +8,34 @@ import { Button } from "@/components/ui/button";
 import { PageHero } from "@/components/page/page-hero";
 import { Field, ChoicePills, controlClass } from "@/components/ui/field";
 import { submitLead } from "@/app/actions/submit-lead";
+import { packages } from "@/data/pricing";
 
-const services = [
-  "Landing Page",
-  "Business Website",
-  "E-commerce Website",
-  "AI Chatbot",
-  "WhatsApp Automation",
-  "Pixel + CAPI Tracking",
-  "SEO / GEO",
-  "Custom Software / ERP",
-  "Grow Bundle"
-] as const;
-
-const budgets = ["৳10,000 – ৳25,000", "৳25,000 – ৳50,000", "৳50,000 – ৳1,00,000", "৳1,00,000+"] as const;
+const choices = [
+  ...packages.map((p) => ({ value: p.name, label: `${p.name} · ${p.priceBDT}` })),
+  { value: "Not sure yet", label: "Not sure yet — help me choose" }
+];
 
 export default function ContactPage() {
   const [form, setForm] = React.useState({
     name: "",
     email: "",
     phone: "",
-    service: "E-commerce Website" as string,
-    budget: "৳25,000 – ৳50,000" as string,
+    service: "Not sure yet" as string,
     message: ""
   });
   const [submitted, setSubmitted] = React.useState(false);
   const [isSubmitting, setIsSubmitting] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
   const honeypot = React.useRef<HTMLInputElement>(null);
+
+  React.useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get("package");
+    const match = packages.find((p) => p.id === id);
+    if (match) {
+      const t = setTimeout(() => setForm((f) => ({ ...f, service: match.name })), 0);
+      return () => clearTimeout(t);
+    }
+  }, []);
 
   const set = (k: keyof typeof form) => (v: string) => setForm((f) => ({ ...f, [k]: v }));
 
@@ -49,7 +49,7 @@ export default function ContactPage() {
       phone: form.phone,
       email: form.email,
       service: form.service,
-      details: { budget: form.budget, message: form.message },
+      details: { message: form.message },
       company: honeypot.current?.value ?? ""
     }).catch(() => ({ ok: false as const, error: "We couldn't send your message right now. Please message us on WhatsApp." }));
     setIsSubmitting(false);
@@ -58,7 +58,7 @@ export default function ContactPage() {
   };
 
   const channels = [
-    { label: "WhatsApp — fastest", value: siteConfig.whatsappDisplay, href: getWhatsAppUrl(), note: "Usually under 15 min", external: true },
+    { label: "WhatsApp — fastest", value: siteConfig.whatsappDisplay, href: getWhatsAppUrl(), external: true },
     { label: "Phone", value: siteConfig.phone, href: `tel:${siteConfig.phone}` },
     { label: "Email", value: siteConfig.contactEmail, href: `mailto:${siteConfig.contactEmail}` }
   ];
@@ -67,10 +67,10 @@ export default function ContactPage() {
     <>
       <PageHero
         label="Contact"
-        meta="Replies within 2 hours · 10am–10pm"
+        meta="We reply the same day · 10 AM – 10 PM"
         title={["Let’s"]}
         accent="talk."
-        intro="Have a project in mind or just want advice on automation? Pick whatever's easiest — we answer every message ourselves."
+        intro="Tell us what you sell and where your orders come from. You'll get a fixed-price plan within 24 hours — and you talk to the founder, not a sales team."
       />
 
       <section className="border-t border-line py-20 sm:py-28">
@@ -94,15 +94,12 @@ export default function ContactPage() {
                     <div className="font-display mt-3 break-all text-2xl font-semibold text-fg transition-colors group-hover:text-accent sm:text-3xl">
                       {c.value}
                     </div>
-                    {c.note && <div className="mt-1 text-xs text-muted">{c.note}</div>}
                   </a>
                 ))}
                 <div className="border-b border-line py-7">
-                  <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-2">Studio</div>
+                  <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-2">Where we are</div>
                   <div className="mt-3 text-lg text-fg">
-                    {siteConfig.address.street}, {siteConfig.address.area}
-                    <br />
-                    {siteConfig.address.city} {siteConfig.address.postalCode}
+                    {siteConfig.address.city}, {siteConfig.address.country} — working with clients everywhere over WhatsApp and Google Meet
                   </div>
                   <div className="mt-2 text-xs text-muted">{siteConfig.officeHours}</div>
                 </div>
@@ -135,29 +132,17 @@ export default function ContactPage() {
 
                   <div>
                     <span className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
-                      <span className="text-accent">04</span> I&apos;m interested in
+                      <span className="text-accent">04</span> Which package?
                     </span>
                     <ChoicePills
                       name="Service"
                       value={form.service}
                       onChange={set("service")}
-                      options={services.map((s) => ({ value: s, label: s }))}
+                      options={choices}
                     />
                   </div>
 
-                  <div>
-                    <span className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
-                      <span className="text-accent">05</span> Budget
-                    </span>
-                    <ChoicePills
-                      name="Budget"
-                      value={form.budget}
-                      onChange={set("budget")}
-                      options={budgets.map((b) => ({ value: b, label: b }))}
-                    />
-                  </div>
-
-                  <Field index="06" label="Tell us about the project *">
+                  <Field index="05" label="Tell us about your business *">
                     <textarea
                       required
                       rows={4}

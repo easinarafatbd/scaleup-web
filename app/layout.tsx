@@ -3,8 +3,7 @@ import { Geist, Geist_Mono, Inter_Tight, Instrument_Serif } from "next/font/goog
 import "./globals.css";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
-import { WhatsAppFloatingButton } from "@/components/layout/whatsapp-button";
-import { LenisProvider } from "@/components/layout/lenis-provider";
+import { ChatWidget } from "@/components/chat/chat-widget";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { siteConfig } from "@/data/site";
 import { founderData } from "@/data/team";
@@ -93,19 +92,16 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${interTight.variable} ${instrumentSerif.variable} dark antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${interTight.variable} ${instrumentSerif.variable} antialiased`}
       suppressHydrationWarning
     >
       <body className="flex min-h-screen flex-col bg-ink text-fg">
         <JsonLd data={siteGraph()} />
-        <div aria-hidden className="grain" />
         <ThemeProvider>
-          <LenisProvider>
-            <Navbar />
-            <main className="flex-1">{children}</main>
-            <Footer />
-            <WhatsAppFloatingButton />
-          </LenisProvider>
+          <Navbar />
+          <main className="flex-1">{children}</main>
+          <Footer />
+          <ChatWidget />
         </ThemeProvider>
       </body>
     </html>

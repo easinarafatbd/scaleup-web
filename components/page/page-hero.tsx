@@ -50,22 +50,17 @@ export function PageHero({
       gsap.matchMedia().add(MOTION_OK, () => {
         gsap
           .timeline()
-          .from(".ph-crumbs", { autoAlpha: 0, duration: 0.8 }, 0)
-          .from(".ph-line", { yPercent: 105, duration: 1.05, ease: "expo.out", stagger: 0.09 }, 0.1)
-          .from(".ph-intro", { autoAlpha: 0, y: 16 }, 0.45);
+          .from(".ph-crumbs", { autoAlpha: 0, duration: 0.5 }, 0)
+          .from(".ph-line", { yPercent: 60, autoAlpha: 0, duration: 0.7, ease: "expo.out", stagger: 0.06 }, 0.05)
+          .from(".ph-intro", { autoAlpha: 0, y: 10, duration: 0.6 }, 0.25);
       });
     },
     { scope: ref }
   );
 
   return (
-    <section ref={ref} className="relative overflow-hidden pb-16 pt-32 sm:pb-24 sm:pt-40">
-      <div aria-hidden className="bg-hairline-grid pointer-events-none absolute inset-0" />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -right-48 -top-20 h-[560px] w-[560px] rounded-full opacity-50 blur-[120px]"
-        style={{ background: "radial-gradient(circle, var(--accent-glow), transparent 65%)" }}
-      />
+    <section ref={ref} className="relative overflow-hidden pb-14 pt-32 sm:pb-20 sm:pt-40">
+      <div aria-hidden className="soft-glow pointer-events-none" />
 
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <div className="ph-crumbs flex flex-wrap items-center justify-between gap-3 border-b border-line pb-5 font-mono text-[11px] uppercase tracking-[0.18em] text-muted"
@@ -106,8 +101,8 @@ export function PageHero({
             "font-display font-semibold text-fg",
             crumbs?.length ? "mt-6" : "mt-12",
             size === "xl"
-              ? "text-[clamp(2.9rem,8.5vw,8.5rem)] leading-[0.9]"
-              : "text-[clamp(2.4rem,6vw,5.5rem)] leading-[0.95]"
+              ? "text-[clamp(2.6rem,6.5vw,6rem)] leading-[0.95]"
+              : "text-[clamp(2.3rem,5vw,4.5rem)] leading-[1]"
           )}
         >
           {lines.map((line, i) => (
@@ -120,7 +115,7 @@ export function PageHero({
         </h1>
 
         {(intro || children) && (
-          <div className="ph-intro mt-12 grid grid-cols-1 items-end gap-10 md:grid-cols-12"
+          <div className="ph-intro mt-10 grid grid-cols-1 items-end gap-10 md:grid-cols-12"
           >
             {intro && (
               <p className="max-w-xl text-base leading-relaxed text-muted sm:text-lg md:col-span-6">{intro}</p>
