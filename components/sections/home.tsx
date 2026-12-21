@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -36,24 +37,50 @@ const container = "mx-auto max-w-7xl px-5 sm:px-8";
 /* ------------------------------------------------------------------ */
 
 export function ProofStrip() {
+  // Twice the list, so the row can loop without a gap.
+  const loop = [...projectsData, ...projectsData];
   return (
-    <section className="border-y border-line bg-ink-alt py-6">
-      <div className={`${container} flex flex-col gap-4 sm:flex-row sm:items-center`}>
-        <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-2">Live work —</span>
-        <ul className="flex flex-wrap gap-x-7 gap-y-2">
-          {projectsData.filter((p) => p.url).map((p) => (
-            <li key={p.slug}>
-              <a
-                href={p.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-fg"
-              >
-                {p.name}
-                <ArrowUpRight className="h-3.5 w-3.5 opacity-0 transition-opacity group-hover:opacity-100" />
-              </a>
-            </li>
-          ))}
+    <section className="border-y border-line bg-ink-alt py-10">
+      <div className={`${container} flex flex-col items-center gap-2 text-center sm:flex-row sm:justify-between sm:text-left`}>
+        <p className="font-display text-lg font-semibold text-fg">
+          <span className="text-gradient-brand">{projectsData.length} projects</span> we designed, built and launched
+        </p>
+        <Link href="/work" className="inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline">
+          See all our work <ArrowRight className="h-4 w-4" />
+        </Link>
+      </div>
+
+      <div className="marquee group/m relative mt-7 overflow-hidden">
+        <ul className="marquee-track flex w-max gap-3 group-hover/m:[animation-play-state:paused]">
+          {loop.map((p, i) => {
+            const inner = (
+              <>
+                <span className="relative h-9 w-14 shrink-0 overflow-hidden rounded-md border border-line">
+                  <Image src={p.image} alt="" fill sizes="56px" className="object-cover object-top" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block truncate text-sm font-medium text-fg">{p.name}</span>
+                  <span className="block truncate text-[11px] text-muted">{p.category}</span>
+                </span>
+                {p.url && <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-muted transition-colors group-hover:text-accent" />}
+              </>
+            );
+            const cls =
+              "group flex w-[250px] items-center gap-3 rounded-2xl border border-line bg-surface px-3 py-2.5 shadow-[var(--card-shadow)] transition-colors hover:border-accent/40";
+            return (
+              <li key={`${p.slug}-${i}`} aria-hidden={i >= projectsData.length || undefined}>
+                {p.url ? (
+                  <a href={p.url} target="_blank" rel="noopener noreferrer" className={cls} tabIndex={i >= projectsData.length ? -1 : undefined}>
+                    {inner}
+                  </a>
+                ) : (
+                  <Link href="/work" className={cls} tabIndex={i >= projectsData.length ? -1 : undefined}>
+                    {inner}
+                  </Link>
+                )}
+              </li>
+            );
+          })}
         </ul>
       </div>
     </section>

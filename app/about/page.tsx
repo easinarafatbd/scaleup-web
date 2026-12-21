@@ -37,7 +37,7 @@ export default function AboutPage() {
     <>
       <PageHero
         label="The studio"
-        meta={`${siteConfig.address.city}, ${siteConfig.address.country} · Est. 2023`}
+        meta={`${siteConfig.address.city}, ${siteConfig.address.country} · Web & AI studio`}
         title={["A small studio", "that builds"]}
         accent="real things."
         intro="ScaleUp Web is a web and AI studio in Dhaka. We build websites, online stores and automation for businesses that sell on Facebook — and we run our own live products, so we know what it takes to make software earn money."

@@ -3,6 +3,10 @@
 import * as React from "react";
 import {
   ArrowRight,
+  BadgeCheck,
+  KeyRound,
+  Rocket,
+  UserRound,
   Bot,
   Check,
   CreditCard,
@@ -148,6 +152,13 @@ export function HeroSection() {
 /* Video under the hero                                                */
 /* ------------------------------------------------------------------ */
 
+const factIcons: Record<string, typeof Check> = {
+  shipped: Rocket,
+  price: BadgeCheck,
+  own: KeyRound,
+  direct: UserRound
+};
+
 /** Big centred explainer video. Shows a "coming soon" frame until heroVideo.src is set. */
 export function VideoShowcase() {
   return (
@@ -182,14 +193,31 @@ export function VideoShowcase() {
         </div>
 
         {/* Honest facts under the video */}
-        <dl className="mx-auto mt-10 grid max-w-4xl grid-cols-2 gap-4 sm:grid-cols-4">
-          {studioFacts.map((f) => (
-            <div key={f.id} className="card rounded-2xl px-5 py-5 text-center">
-              <dt className="sr-only">{f.label}</dt>
-              <dd className="font-display text-3xl font-bold tracking-[-0.03em] text-gradient-brand">{f.value}</dd>
-              <dd className="mt-1.5 text-xs leading-snug text-muted">{f.label}</dd>
-            </div>
-          ))}
+        <dl className="card mx-auto mt-10 grid max-w-5xl grid-cols-1 overflow-hidden rounded-[1.75rem] sm:grid-cols-2 lg:grid-cols-4">
+          {studioFacts.map((f, i) => {
+            const Icon = factIcons[f.id] ?? Check;
+            return (
+              <div
+                key={f.id}
+                className={cn(
+                  "group relative flex items-center gap-4 px-6 py-6 transition-colors duration-300 hover:bg-ink-alt",
+                  i > 0 && "border-t border-line sm:border-t-0",
+                  i % 2 === 1 && "sm:border-l sm:border-line",
+                  i > 1 && "sm:border-t lg:border-t-0",
+                  i > 0 && "lg:border-l lg:border-line"
+                )}
+              >
+                <span className="icon-tile h-12 w-12 shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5">
+                  <Icon className="h-5 w-5" />
+                </span>
+                <div className="min-w-0">
+                  <dt className="sr-only">{f.label}</dt>
+                  <dd className="font-display text-[1.9rem] font-bold leading-none tracking-[-0.03em] text-gradient-brand">{f.value}</dd>
+                  <dd className="mt-1.5 text-[13px] leading-snug text-muted">{f.label}</dd>
+                </div>
+              </div>
+            );
+          })}
         </dl>
       </div>
     </section>

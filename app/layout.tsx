@@ -4,6 +4,7 @@ import "./globals.css";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { ChatWidget } from "@/components/chat/chat-widget";
+import { BackToTop } from "@/components/layout/back-to-top";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { siteConfig } from "@/data/site";
 import { founderData } from "@/data/team";
@@ -101,6 +102,7 @@ export default function RootLayout({
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />
+          <BackToTop />
           <ChatWidget />
         </ThemeProvider>
       </body>

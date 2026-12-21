@@ -2,6 +2,8 @@
  * Facts shown on the site. Only things a visitor can check:
  * keep this list honest — no invented counts.
  */
+import { projectsData } from "@/data/projects";
+
 export interface FactItem {
   id: string;
   value: string;
@@ -9,9 +11,9 @@ export interface FactItem {
 }
 
 export const studioFacts: FactItem[] = [
-  { id: "live", value: "6", label: "Live products you can open today" },
-  { id: "since", value: "2023", label: "Building for the web since" },
-  { id: "price", value: "Fixed", label: "Price agreed before we start" },
+  { id: "shipped", value: String(projectsData.length), label: "Projects shipped — sites, stores, SaaS and apps" },
+  { id: "price", value: "Fixed", label: "Price agreed in writing before we start" },
+  { id: "own", value: "100%", label: "Code, domain and logins are yours" },
   { id: "direct", value: "1:1", label: "You talk to the founder, not a sales rep" }
 ];
 

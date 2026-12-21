@@ -3,6 +3,7 @@
  * To add a member: put their photo in /public/team and add an entry to
  * `teamMembers` below (founder first, then the team).
  */
+import { projectsData } from "@/data/projects";
 export interface TeamMember {
   name: string;
   role: string;
@@ -23,8 +24,8 @@ export const founderData = {
     "I also build and run my own product, FB Lead Finder — a live SaaS tool. That is why I care about results you can measure, not slides."
   ],
   stats: [
-    { label: "Building since", value: "2023" },
-    { label: "Live products", value: "6" },
+    { label: "Projects shipped", value: String(projectsData.length) },
+    { label: "Live sites", value: String(projectsData.filter((p) => p.url).length) },
     { label: "Based in", value: "Dhaka" }
   ],
   linkedin: "https://www.linkedin.com/in/easin-arafat-web-developer",

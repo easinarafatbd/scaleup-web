@@ -1,10 +1,21 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 
+/** Goes home. On the homepage itself it scrolls back to the very top. */
 export function Logo({ className }: { className?: string }) {
+  const pathname = usePathname();
   return (
     <Link
       href="/"
+      onClick={(e) => {
+        if (pathname === "/") {
+          e.preventDefault();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      }}
       aria-label="ScaleUp Web — home"
       className={cn(
         "group inline-flex items-center gap-2 font-display text-[19px] font-semibold text-fg",
