@@ -9,9 +9,9 @@ import { BrowserFrame } from "@/components/work/browser-frame";
 import { cn } from "@/lib/utils";
 
 export const metadata = pageMetadata({
-  title: "Our Work — Live Websites, Stores & SaaS",
+  title: "Our Work — Websites, Stores, SaaS & Apps",
   description:
-    "Live projects built end to end by ScaleUp Web: SaaS products, e-commerce stores, a bilingual news portal and a community platform — design, full-stack development, SEO and launch.",
+    "Projects built end to end by ScaleUp Web: SaaS products, e-commerce stores, Android apps, a bilingual news portal and more — design, full-stack development, SEO and launch.",
   path: "/work"
 });
 
@@ -22,15 +22,21 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
   return (
     <Reveal>
       <article className="group grid grid-cols-1 items-center gap-10 border-b border-line py-16 sm:py-24 lg:grid-cols-12 lg:gap-16">
-        <a
-          href={project.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Open ${project.name} (live site)`}
-          className={cn("block lg:col-span-7", flip && "lg:order-2")}
-        >
-          <BrowserFrame project={project} priority={index === 0} />
-        </a>
+        {project.url ? (
+          <a
+            href={project.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Open ${project.name} (live site)`}
+            className={cn("block lg:col-span-7", flip && "lg:order-2")}
+          >
+            <BrowserFrame project={project} priority={index === 0} />
+          </a>
+        ) : (
+          <div className={cn("lg:col-span-7", flip && "lg:order-2")}>
+            <BrowserFrame project={project} priority={index === 0} />
+          </div>
+        )}
 
         <div className={cn("lg:col-span-5", flip && "lg:order-1")}>
           <div className="flex items-center gap-3 text-sm">
@@ -60,6 +66,7 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
           </div>
 
           <div className="mt-9 flex flex-wrap items-center gap-3">
+            {project.url ? (
             <a
               href={project.url}
               target="_blank"
@@ -71,6 +78,15 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
                 <ArrowUpRight className="h-4 w-4" />
               </span>
             </a>
+            ) : (
+              <Link
+                href={`/contact?project=${project.slug}`}
+                className="inline-flex items-center gap-2 rounded-full border border-line-strong px-5 py-3 text-sm text-fg transition-colors hover:border-accent hover:text-accent"
+              >
+                {project.access ?? "Demo on request"}
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
+            )}
             {project.caseStudySlug && (
               <Link
                 href={`/work/${project.caseStudySlug}`}
@@ -91,10 +107,10 @@ export default function WorkPage() {
     <>
       <PageHero
         label="Our work"
-        meta={`${projectsData.length} live projects`}
+        meta={`${projectsData.length} projects`}
         title={["Built, launched", "and"]}
         accent="live."
-        intro="SaaS products, online stores, a news portal and a community platform — each one designed, built, optimised for search and launched by us."
+        intro="SaaS products, online stores, Android apps, a news portal and a few fun experiments — each one designed, built and launched by us."
       />
 
       {/* What every project includes */}

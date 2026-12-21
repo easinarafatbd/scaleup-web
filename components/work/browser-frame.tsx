@@ -26,7 +26,7 @@ export function BrowserFrame({
           <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
         </span>
         <span className="mx-auto flex min-w-0 items-center gap-1.5 rounded-md bg-ink/60 px-3 py-1 text-[11px] text-muted">
-          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-success" />
+          <span className={cn("h-1.5 w-1.5 shrink-0 rounded-full", project.url ? "bg-success" : "bg-muted-2")} />
           <span className="truncate">{project.domain}</span>
         </span>
         <span className="w-[42px]" />

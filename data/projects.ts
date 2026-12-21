@@ -1,13 +1,16 @@
 /**
- * Live projects shown on /work. Each was built end to end by ScaleUp Web:
+ * Projects shown on /work. Each was built end to end by ScaleUp Web:
  * design, full-stack development, SEO, and hosting/launch setup.
  * Screenshots live in /public/work (1440×900, taken from the live sites).
  */
 export interface Project {
   slug: string;
   name: string;
-  url: string;
+  /** Public link. Leave out for apps or demos that are not public yet. */
+  url?: string;
   domain: string;
+  /** Shown instead of a link when there is no public url, e.g. "Android app · APK on request". */
+  access?: string;
   category: string;
   /** One-line description of what the product is. */
   summary: string;
@@ -119,6 +122,118 @@ export const projectsData: Project[] = [
       "Hot-lead scoring across campaigns"
     ],
     image: "/work/postman.webp"
+  },
+  {
+    slug: "masjid-connect",
+    name: "Masjid Connect",
+    url: "https://masjid.scaleupweb.xyz/download",
+    domain: "masjid.scaleupweb.xyz",
+    category: "Mobile app · Community",
+    summary:
+      "The official Android app of a Dhaka mosque — prayer and jamaat times, announcements and the Quran, in Bangla.",
+    features: [
+      "Android app with prayer times, jamaat reminders and Qibla",
+      "Full Quran with recitation audio",
+      "Admin panel for the imam to update times and notices",
+      "Download page with in-app updates — no Play Store needed"
+    ],
+    image: "/work/masjid-connect.webp"
+  },
+  {
+    slug: "bd-live-ad-map",
+    name: "BD Live Ad Map",
+    url: "https://map.specter.monster/",
+    domain: "map.specter.monster",
+    category: "SaaS · Market data",
+    summary:
+      "Every business running Facebook ads in Bangladesh on one map — who they are, where they are and what they need.",
+    features: [
+      "Live map of 100,000+ advertisers across all 64 districts",
+      "Find clients by district, category and ad activity",
+      "Free credits on sign-up, paid plans after",
+      "Built on the same data engine as FB Lead Finder"
+    ],
+    image: "/work/bd-ad-map.webp"
+  },
+  {
+    slug: "spin-and-win",
+    name: "Spin & Win",
+    url: "https://spin-win.lol/",
+    domain: "spin-win.lol",
+    category: "Lead generation · Marketing tool",
+    summary:
+      "A spin-the-wheel page that turns visitors into leads — they enter name, phone and Facebook page to win a prize.",
+    features: [
+      "Mobile-first wheel with prizes set by the business",
+      "Winner picked on the server, so it can't be cheated",
+      "Password-protected admin to see every lead",
+      "Built for Next Leaders' campaigns"
+    ],
+    image: "/work/spin-and-win.webp"
+  },
+  {
+    slug: "sadique-munem",
+    name: "Sadique Moonwar Munem",
+    url: "https://munem.scaleupweb.xyz/",
+    domain: "munem.scaleupweb.xyz",
+    category: "Portfolio · Personal brand",
+    summary:
+      "A personal website for a Dhaka University student leader — his journey, hall union work, movements and media.",
+    features: [
+      "Custom illustrated hero of the university",
+      "Bangla and English content",
+      "Sections for work, movements and media coverage",
+      "Admin panel to update content without code"
+    ],
+    image: "/work/sadique-munem.webp"
+  },
+  {
+    slug: "camfight",
+    name: "CamFight",
+    domain: "camfight · Android game",
+    access: "Android game · APK on request",
+    category: "Mobile game · Android",
+    summary:
+      "A camera shooting game: point your phone at a real friend and fire. 2 to 8 players on the same WiFi, no internet needed.",
+    features: [
+      "Real-time multiplayer over local WiFi",
+      "Four guns, grenades and medkits",
+      "Bangla and English landing page with APK download",
+      "Player feedback collected through a small API"
+    ],
+    image: "/work/camfight.webp"
+  },
+  {
+    slug: "dharkhor-certificate",
+    name: "Dharkhor Certificate",
+    domain: "ধারখোর সার্টিফিকেট",
+    access: "Demo on request",
+    category: "Web app · Viral fun",
+    summary:
+      "A funny Bangla certificate maker for the friend who always says \u201ckalke diye dibo\u201d — made to be shared on Facebook.",
+    features: [
+      "Type a name, pick a title, get a certificate in seconds",
+      "PNG download and one-tap Facebook / Messenger share",
+      "No login, works fully in the browser",
+      "Day 01 of our \u201c30 websites in 30 days\u201d challenge"
+    ],
+    image: "/work/dharkhor.webp"
+  },
+  {
+    slug: "zone-1229",
+    name: "Zone 1229",
+    domain: "zone 1229 · Bashundhara R/A",
+    access: "Demo on request",
+    category: "Community website · Games",
+    summary:
+      "A playful website for Bashundhara Residential Area — the neighbourhood map, local stories and small games.",
+    features: [
+      "Illustrated, animated Bangla storytelling",
+      "Area map and \u201cwhere is what\u201d guide",
+      "Mini games, with new ones unlocked over time",
+      "Admin view of what visitors tap on most"
+    ],
+    image: "/work/zone1229.webp"
   }
 ];
 

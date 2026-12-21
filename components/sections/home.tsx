@@ -41,7 +41,7 @@ export function ProofStrip() {
       <div className={`${container} flex flex-col gap-4 sm:flex-row sm:items-center`}>
         <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.16em] text-muted-2">Live work —</span>
         <ul className="flex flex-wrap gap-x-7 gap-y-2">
-          {projectsData.map((p) => (
+          {projectsData.filter((p) => p.url).map((p) => (
             <li key={p.slug}>
               <a
                 href={p.url}
@@ -291,7 +291,7 @@ export function PackagesSection() {
 /* ------------------------------------------------------------------ */
 
 export function WorkSection() {
-  const featured = projectsData.slice(0, 4);
+  const featured = projectsData.filter((p) => p.url).slice(0, 4);
   return (
     <section className="border-t border-line bg-ink-alt py-24 sm:py-32">
       <div className={container}>
