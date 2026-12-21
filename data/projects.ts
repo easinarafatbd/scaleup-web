@@ -237,11 +237,9 @@ export const projectsData: Project[] = [
   }
 ];
 
-/** Projects left off the homepage (still listed on /work). */
-const notOnHomepage = ["havitall"];
+/** Shown large on the homepage, in this order. Must have a public url. */
+const homepageSlugs = ["fb-lead-finder", "bd-live-ad-map", "amar-organic-shop", "the-reform-times"];
 
-/** Featured on the homepage: SaaS products first, then e-commerce stores. */
-export const featuredProjects = [
-  ...projectsData.filter((p) => p.category.startsWith("SaaS")),
-  ...projectsData.filter((p) => p.category.startsWith("E-commerce"))
-].filter((p) => !notOnHomepage.includes(p.slug));
+export const featuredProjects = homepageSlugs
+  .map((slug) => projectsData.find((p) => p.slug === slug))
+  .filter((p): p is Project => Boolean(p?.url));

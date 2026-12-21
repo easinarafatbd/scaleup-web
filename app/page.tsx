@@ -1,3 +1,4 @@
+import { AppsSection } from "@/components/sections/apps";
 import { HeroSection, VideoShowcase } from "@/components/sections/hero";
 import {
   AiDemoSection,
@@ -27,6 +28,7 @@ export default function HomePage() {
       <AiDemoSection />
       <PackagesSection />
       <WorkSection />
+      <AppsSection />
       <ResultsSection />
       <ProcessSection />
       <FounderSection />

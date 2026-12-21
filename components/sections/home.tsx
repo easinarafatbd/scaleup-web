@@ -19,7 +19,7 @@ import {
   Star,
   Truck
 } from "lucide-react";
-import { projectsData } from "@/data/projects";
+import { featuredProjects, projectsData } from "@/data/projects";
 import { caseStudiesData } from "@/data/caseStudies";
 import { testimonialsData } from "@/data/testimonials";
 import { marketInsights, marketInsightsSource } from "@/data/stats";
@@ -318,7 +318,6 @@ export function PackagesSection() {
 /* ------------------------------------------------------------------ */
 
 export function WorkSection() {
-  const featured = projectsData.filter((p) => p.url).slice(0, 4);
   return (
     <section className="border-t border-line bg-ink-alt py-24 sm:py-32">
       <div className={container}>
@@ -335,7 +334,7 @@ export function WorkSection() {
         </div>
 
         <div className="mt-14 grid grid-cols-1 gap-x-6 gap-y-12 md:grid-cols-2">
-          {featured.map((p, i) => (
+          {featuredProjects.map((p, i) => (
             <Reveal key={p.slug} delay={(i % 2) * 0.06}>
               <a href={p.url} target="_blank" rel="noopener noreferrer" className="group block">
                 <BrowserFrame project={p} />
