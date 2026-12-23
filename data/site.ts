@@ -38,8 +38,8 @@ export const siteConfig: SiteConfig = {
   },
   officeHours: "Saturday – Thursday, 10 AM – 10 PM (Dhaka time)",
   socials: {
-    facebook: "https://facebook.com/scaleupweb",
-    linkedin: "https://linkedin.com/company/scaleupweb",
+    facebook: "https://www.facebook.com/scaleupweb1",
+    linkedin: "https://www.linkedin.com/company/scale-up-web",
     googleBusiness: "https://maps.google.com/?q=ScaleUp+Web+Dhaka",
   },
 };

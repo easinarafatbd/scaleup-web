@@ -28,7 +28,7 @@ export const founderData = {
     { label: "Live sites", value: String(projectsData.filter((p) => p.url).length) },
     { label: "Based in", value: "Dhaka" }
   ],
-  linkedin: "https://www.linkedin.com/in/easin-arafat-web-developer",
+  linkedin: "https://www.linkedin.com/in/easinarafatbd",
   photo: "/team/easin-arafat.webp",
   email: "founder@scaleupweb.xyz"
 };
