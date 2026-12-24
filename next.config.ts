@@ -22,7 +22,9 @@ const nextConfig: NextConfig = {
         destination: "/services/seo-geo-tracking/tracking-pixel-capi",
         permanent: true
       },
-      { source: "/services/digital-marketing/:path*", destination: "/services/seo-geo-tracking", permanent: true }
+      { source: "/services/digital-marketing/:path*", destination: "/services/seo-geo-tracking", permanent: true },
+      // Client samples are static folders in public/demo/<shop>; this gives them a short link.
+      { source: "/demo/:shop([a-z0-9-]+)", destination: "/demo/:shop/index.html", permanent: false }
     ];
   },
   turbopack: {
