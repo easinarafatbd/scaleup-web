@@ -30,6 +30,11 @@ function session() {
   }
 }
 
+/** Reports something that is not a plain click, such as a finished calculation. */
+export function track(type: string, label = "") {
+  send({ t: "event", session: session(), path: location.pathname, type, label });
+}
+
 function eventFor(el: Element): { type: string; label: string } | null {
   const marked = el.closest<HTMLElement>("[data-track]");
   if (marked) return { type: marked.dataset.track!, label: (marked.dataset.trackLabel ?? "").slice(0, 120) };

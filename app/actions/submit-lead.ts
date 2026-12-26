@@ -5,7 +5,7 @@ import { z } from "zod";
 import { VISITOR_COOKIE } from "@/lib/visitor";
 
 /**
- * Contact, free-audit and free-demo forms → ScaleUp Admin (admin.scaleupweb.xyz) as a new lead.
+ * Contact, free-audit, free-demo and page-report forms → ScaleUp Admin (admin.scaleupweb.xyz) as a new lead.
  * Sent server-to-server over the Docker network (ADMIN_INBOUND_URL) with a shared secret,
  * so the secret never reaches the browser.
  */
@@ -14,7 +14,7 @@ export type SubmitResult = { ok: true } | { ok: false; error: string };
 const text = (max: number) => z.string().trim().max(max).optional().default("");
 
 const leadSchema = z.object({
-  form: z.enum(["contact", "audit", "demo"]),
+  form: z.enum(["contact", "audit", "demo", "report"]),
   name: z.string().trim().min(1, "Please enter your name").max(120),
   phone: z.string().trim().min(6, "Please enter your phone / WhatsApp").max(40),
   email: text(160),

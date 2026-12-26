@@ -7,12 +7,12 @@ import { shopKinds, type ShopKind } from "@/data/free-demo";
 import { siteConfig } from "@/data/site";
 import { cn } from "@/lib/utils";
 
-const field =
+export const field =
   "mt-1.5 h-[52px] w-full rounded-xl border border-line-strong bg-surface px-4 text-lg text-fg outline-none transition-colors placeholder:text-muted-2 focus:border-accent aria-[invalid=true]:border-red-500";
 
 const toLatin = (s: string) => s.replace(/[০-৯]/g, (d) => String("০১২৩৪৫৬৭৮৯".indexOf(d)));
-const cleanPhone = (s: string) => toLatin(s).replace(/[^\d+]/g, "");
-const phoneOk = (s: string) => /^(\+?88)?01[3-9]\d{8}$/.test(s) || /^\+\d{9,15}$/.test(s);
+export const cleanPhone = (s: string) => toLatin(s).replace(/[^\d+]/g, "");
+export const phoneOk = (s: string) => /^(\+?88)?01[3-9]\d{8}$/.test(s) || /^\+\d{9,15}$/.test(s);
 
 /** The free demo request. It goes straight to the "Free demo" section of ScaleUp Admin. */
 export function DemoForm({ open, onClose, shop, kind }: { open: boolean; onClose: () => void; shop: string; kind: ShopKind }) {

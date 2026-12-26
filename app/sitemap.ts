@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/services",
     "/pricing",
     "/free-demo",
+    "/profit-check",
     "/work",
     "/about",
     FOUNDER_PATH,
