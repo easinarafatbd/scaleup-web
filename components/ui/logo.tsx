@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
@@ -22,10 +23,8 @@ export function Logo({ className }: { className?: string }) {
         className
       )}
     >
-      <span className="relative flex h-6 w-6 items-center justify-center">
-        <span className="absolute inset-0 rounded-[7px] bg-accent transition-transform duration-500 ease-out-expo group-hover:rotate-90" />
-        <span className="relative h-2 w-2 rounded-full bg-accent-ink" />
-      </span>
+      {/* The brand mark: same as the Facebook page. */}
+      <Image src="/brand/mark.svg" alt="" width={34} height={34} unoptimized className="h-[34px] w-[34px] transition-transform duration-500 ease-out-expo group-hover:-rotate-6" />
       <span>
         ScaleUp<span className="serif-accent text-[1.12em] text-muted">web</span>
       </span>

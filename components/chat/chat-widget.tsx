@@ -135,6 +135,7 @@ export function ChatWidget() {
     <>
       {/* Launcher */}
       <button
+        data-track="chat"
         onClick={() => setOpen((v) => !v)}
         aria-label={open ? "Close chat" : "Chat with ScaleUp Web"}
         aria-expanded={open}

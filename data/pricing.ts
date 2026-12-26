@@ -36,7 +36,7 @@ export const packages: Package[] = [
     id: "launch",
     name: "Launch",
     forWho: "New brands and small shops that sell from a Facebook page today.",
-    outcome: "A fast, trusted home online that turns ad clicks into WhatsApp orders.",
+    outcome: "A fast, trusted home online that takes orders by itself and keeps them in your own dashboard.",
     priceBDT: "৳15,000",
     priceUSD: "$199",
     priceNote: "one-time",
@@ -44,7 +44,7 @@ export const packages: Package[] = [
     support: "1 month free support",
     highlights: [
       "Sales landing page or 5-page business site",
-      "Order button straight to WhatsApp / Messenger",
+      "Customers order on the site; every order lands in your own dashboard",
       "Meta Pixel + Conversions API set up",
       "Domain, SSL and Google setup",
       "Mobile-first, loads in under 2 seconds"
@@ -57,12 +57,16 @@ export const packages: Package[] = [
           "Custom design for your brand (no template look)",
           "Bangla, English or both",
           "Mobile-first, fast on 4G",
-          "Lead / order form with email alert"
+          "Order form on the site with email alert"
         ]
       },
       {
         title: "Selling",
-        items: ["WhatsApp and Messenger order buttons", "Product or service showcase with prices"]
+        items: [
+          "Product or service showcase with prices",
+          "Customers order on the website itself, no inbox needed",
+          "Your own order dashboard: name, phone, address, product and status"
+        ]
       },
       {
         title: "Tracking & search",
@@ -93,7 +97,7 @@ export const packages: Package[] = [
     popular: true,
     highlights: [
       "Everything in Launch",
-      "Full e-commerce store with admin dashboard",
+      "Full e-commerce store: cart, stock and customers in the dashboard",
       "bKash / Nagad payment",
       "Steadfast / Pathao courier booking in one click",
       "AI assistant on Messenger & website (Bangla)",
@@ -105,7 +109,7 @@ export const packages: Package[] = [
         items: [
           "Everything in Launch",
           "Full e-commerce store: categories, search, cart, checkout",
-          "Admin dashboard for orders, stock and customers",
+          "Bigger dashboard: orders, stock, customers and reports",
           "Coupons, delivery charges by area, order tracking page"
         ]
       },
@@ -191,9 +195,9 @@ export const packages: Package[] = [
 export const comparisonRows: { label: string; values: [boolean | string, boolean | string, boolean | string] }[] = [
   { label: "Custom design, mobile-first", values: [true, true, true] },
   { label: "Pages", values: ["Up to 5", "Full store", "Custom app"] },
-  { label: "WhatsApp / Messenger order button", values: [true, true, true] },
+  { label: "Orders on your site + your own order dashboard", values: [true, true, true] },
   { label: "Meta Pixel + Conversions API", values: [true, true, true] },
-  { label: "Online store + admin dashboard", values: [false, true, true] },
+  { label: "Full store: cart, stock and customers", values: [false, true, true] },
   { label: "bKash / Nagad payment", values: [false, true, true] },
   { label: "Courier booking (Steadfast / Pathao)", values: [false, true, true] },
   { label: "Fake-order check", values: [false, true, true] },

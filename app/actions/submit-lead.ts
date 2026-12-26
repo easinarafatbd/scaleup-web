@@ -1,10 +1,11 @@
 "use server";
 
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { z } from "zod";
+import { VISITOR_COOKIE } from "@/lib/visitor";
 
 /**
- * Contact + free-audit forms → ScaleUp Admin (admin.scaleupweb.xyz) as a new lead.
+ * Contact, free-audit and free-demo forms → ScaleUp Admin (admin.scaleupweb.xyz) as a new lead.
  * Sent server-to-server over the Docker network (ADMIN_INBOUND_URL) with a shared secret,
  * so the secret never reaches the browser.
  */
@@ -13,7 +14,7 @@ export type SubmitResult = { ok: true } | { ok: false; error: string };
 const text = (max: number) => z.string().trim().max(max).optional().default("");
 
 const leadSchema = z.object({
-  form: z.enum(["contact", "audit"]),
+  form: z.enum(["contact", "audit", "demo"]),
   name: z.string().trim().min(1, "Please enter your name").max(120),
   phone: z.string().trim().min(6, "Please enter your phone / WhatsApp").max(40),
   email: text(160),
@@ -56,11 +57,14 @@ export async function submitLead(input: z.input<typeof leadSchema>): Promise<Sub
     return { ok: false, error: "We couldn't send your message right now. Please message us on WhatsApp." };
   }
 
+  // Lets the admin show which visitor this lead was.
+  const visitor = (await cookies()).get(VISITOR_COOKIE)?.value ?? "";
+
   try {
     const res = await fetch(url, {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-inbound-secret": secret },
-      body: JSON.stringify(lead),
+      body: JSON.stringify({ ...lead, visitor }),
       cache: "no-store",
       signal: AbortSignal.timeout(8000)
     });

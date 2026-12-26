@@ -4,6 +4,8 @@ import "./globals.css";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { ChatWidget } from "@/components/chat/chat-widget";
+import { Suspense } from "react";
+import { Tracker } from "@/components/analytics/tracker";
 import { BackToTop } from "@/components/layout/back-to-top";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { siteConfig } from "@/data/site";
@@ -104,6 +106,9 @@ export default function RootLayout({
           <Footer />
           <BackToTop />
           <ChatWidget />
+          <Suspense>
+            <Tracker />
+          </Suspense>
         </ThemeProvider>
       </body>
     </html>

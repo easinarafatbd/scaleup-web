@@ -37,6 +37,12 @@ export default function PrivacyPage() {
                   Non-Disclosure Agreement (NDA).
                 </li>
               </ul>
+              <p>
+                When you browse this website we record which pages you open, how long you stay, the buttons you press, your
+                IP address, country, device type and the site you came from. A cookie with a random number tells us if the
+                same browser comes back. We keep this in our own system to improve the site, do not share it with advertisers,
+                and delete IP addresses after 90 days.
+              </p>
             </>
           )
         },
